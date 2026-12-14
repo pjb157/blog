@@ -1,0 +1,18 @@
+---
+layout: default
+title: slides
+permalink: /slides/
+---
+
+<div class="deck-list">
+  {% assign decks = site.slides | where: "layout", "deck" | sort: "date" | reverse %}
+  {% for deck in decks %}
+  <a href="{{ deck.url | relative_url }}" class="deck-tile">
+    <time class="post-tile-meta">{{ deck.date | date: "%b %d, %Y" }}</time>
+    <h2 class="post-tile-title">{{ deck.title }}</h2>
+    {% if deck.description %}<p class="post-tile-excerpt">{{ deck.description }}</p>{% endif %}
+  </a>
+  {% else %}
+  <p class="post-tile-excerpt">No decks yet.</p>
+  {% endfor %}
+</div>

@@ -6,3 +6,11 @@ vendor
 .bundle
 Gemfile.lock
 .DS_Store
+
+# Decks and their data stay local: they can hold internal numbers.
+_slides/*
+!_slides/index.html
+_data/slides/
+
+# Images used only by local decks.
+assets/images/slides/

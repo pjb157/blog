@@ -1,0 +1,10 @@
+# Local overlay that renders the slides collection:
+#   bundle exec jekyll serve --config _config.yml,_config.slides.yml
+collections:
+  slides:
+    output: true
+
+show_slides: true
+
+# Decks are usually dated for the day they're given, which is often tomorrow.
+future: true

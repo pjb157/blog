@@ -1,0 +1,855 @@
+---
+layout: deck
+title: "The Inference Economy"
+brand: "Doubleword"
+footer_logo: /assets/images/slides/doubleword.svg
+footer_right: "Peter Bhabra"
+date: 2026-12-11
+description: Pricing GPUs, shipping code at AI speed, and keeping the walls up — how we build environments where autonomous agents optimize and ship production inference.
+---
+
+<!-- ==================== ACT I: THE SETUP ==================== -->
+
+<section class="slide slide-title">
+  <div class="slide-eyebrow">Doubleword</div>
+  <h1 class="slide-headline">The Inference Economy</h1>
+  <div class="slide-byline">Peter Bhabra</div>
+  <aside class="slide-speaker-notes" data-time="0:45">
+    <p>Open by framing Doubleword: high-throughput, cost-efficient AI inference at scale.</p>
+    <p>Attention in AI (pun intended) tends to centre on pushing frontier model intelligence higher to achieve more — with very little thought put into engineering the environment in which the AI operates to maximise its potential.</p>
+    <p>People love to brag about the "hill climbing" ability of frontier models, but rarely talk about how you construct the mountain range. As an inference provider, we like to talk about the benefits of unbounded tokens. Today I'm going to present how we at Doubleword think about putting abundant intelligence to work in the inference domain.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The problem</div>
+    <h2 class="slide-headline">Inference is verifiable — yet operationally brutal.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 380" role="img" aria-label="Contrast between verifiable inference metrics on the left and physical operational constraints including silent quality degradation on the right">
+      <g font-family="Lora, Georgia, serif">
+        <!-- Left card: Verifiable -->
+        <rect x="20" y="20" width="490" height="340" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="52" y="72" font-size="22" font-weight="600" fill="#2c2825">Verifiable</text>
+
+        <!-- 4 metric tiles -->
+        <rect x="52" y="108" width="200" height="98" rx="8" fill="#f1e7d3" stroke="#d9cbb5" stroke-width="1.2"/>
+        <text x="152" y="164" text-anchor="middle" font-size="18.5" font-weight="600" fill="#2c2825">TTFT</text>
+
+        <rect x="276" y="108" width="200" height="98" rx="8" fill="#f1e7d3" stroke="#d9cbb5" stroke-width="1.2"/>
+        <text x="376" y="164" text-anchor="middle" font-size="18.5" font-weight="600" fill="#2c2825">TPOT</text>
+
+        <rect x="52" y="226" width="200" height="98" rx="8" fill="#f1e7d3" stroke="#d9cbb5" stroke-width="1.2"/>
+        <text x="152" y="282" text-anchor="middle" font-size="18.5" font-weight="600" fill="#2c2825">$ / 1M Tokens</text>
+
+        <rect x="276" y="226" width="200" height="98" rx="8" fill="#f1e7d3" stroke="#d9cbb5" stroke-width="1.2"/>
+        <text x="376" y="282" text-anchor="middle" font-size="18.5" font-weight="600" fill="#2c2825">Evals &amp; KL</text>
+
+        <!-- VS divider -->
+        <text x="560" y="198" text-anchor="middle" font-size="16" font-style="italic" fill="#8a7f70">vs.</text>
+
+        <!-- Right card: Physical Reality -->
+        <rect x="610" y="20" width="490" height="340" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="642" y="72" font-size="22" font-weight="600" fill="#2c2825">Operational Reality</text>
+
+        <!-- Two top pills -->
+        <rect x="642" y="108" width="204" height="60" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.2"/>
+        <text x="744" y="144" text-anchor="middle" font-size="16.5" font-weight="600" fill="#2c2825">Scarce GPUs</text>
+
+        <rect x="864" y="108" width="204" height="60" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.2"/>
+        <text x="966" y="144" text-anchor="middle" font-size="16.5" font-weight="600" fill="#2c2825">Slow Cold Starts</text>
+
+        <!-- Mini chart: Silent failure mode -->
+        <rect x="642" y="190" width="426" height="134" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.2"/>
+        <line x1="666" y1="236" x2="975" y2="236" stroke="#8a7f70" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="986" y="241" font-size="13" fill="#6e655b">HTTP 200</text>
+        <path d="M666 242 L772 242 C812 242, 828 286, 878 294 L975 298" fill="none" stroke="#b87a18" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="986" y="303" font-size="13" font-weight="600" fill="#b87a18">Quality</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:15">
+    <p>First, we need verifiable metrics inside inference that define success. Fortunately, unlike fuzzy product work, inference optimisation is deeply verifiable: TTFT, TPOT, throughput, unit cost, and eval accuracy all give a crisp ground truth.</p>
+    <p>The difficulty is operational. Hardware is scarce, and iteration loops are slow when every experiment waits on cold-starting model weights approaching hundreds of gigabytes.</p>
+    <p>The nastiest side of productionised inference is how performance degrades. Bugs rarely surface as clean HTTP errors — usually, they just show up as the model "getting a little stupider".</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The shift</div>
+    <h2 class="slide-headline">From homogeneous firms to internal economies.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 380" role="img" aria-label="Comparison of a top-down firm with queues on the left versus a decentralised internal economy of agents with priced resources and boundaries on the right">
+      <defs>
+        <marker id="s3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif">
+        <!-- Left: The Firm -->
+        <rect x="20" y="18" width="490" height="344" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="265" y="68" text-anchor="middle" font-size="22" font-weight="600" fill="#2c2825">The Homogeneous Firm</text>
+
+        <!-- Hierarchy tree (centered vertically) -->
+        <rect x="185" y="128" width="160" height="52" rx="8" fill="#f1e7d3" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="265" y="160" text-anchor="middle" font-size="16.5" font-weight="600" fill="#2c2825">Central Plan</text>
+
+        <g stroke="#c2b4a0" stroke-width="1.6" fill="none">
+          <path d="M265 180 V214"/>
+          <path d="M115 214 H415"/>
+          <path d="M115 214 V244"/>
+          <path d="M265 214 V244"/>
+          <path d="M415 214 V244"/>
+        </g>
+
+        <rect x="50" y="244" width="130" height="50" rx="7" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.4"/>
+        <text x="115" y="275" text-anchor="middle" font-size="15" font-weight="600" fill="#2c2825">Tickets</text>
+        <rect x="200" y="244" width="130" height="50" rx="7" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.4"/>
+        <text x="265" y="275" text-anchor="middle" font-size="15" font-weight="600" fill="#2c2825">Static Quotas</text>
+        <rect x="350" y="244" width="130" height="50" rx="7" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.4"/>
+        <text x="415" y="275" text-anchor="middle" font-size="15" font-weight="600" fill="#2c2825">PR Queues</text>
+
+        <!-- Center arrow -->
+        <line x1="526" y1="190" x2="588" y2="190" stroke="#b87a18" stroke-width="2.2" marker-end="url(#s3-arrow)"/>
+
+        <!-- Right: An Internal Economy (Economic Market) -->
+        <rect x="605" y="18" width="495" height="344" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="852" y="68" text-anchor="middle" font-size="22" font-weight="600" fill="#2c2825">An Internal Economy</text>
+
+        <!-- Supply column -->
+        <text x="684" y="114" text-anchor="middle" font-size="12" letter-spacing="1.4" fill="#b87a18">SUPPLY</text>
+        <g fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.4">
+          <rect x="632" y="128" width="104" height="46" rx="7"/>
+          <rect x="632" y="188" width="104" height="46" rx="7"/>
+          <rect x="632" y="248" width="104" height="46" rx="7"/>
+        </g>
+        <g fill="#2c2825" font-size="15" font-weight="600" text-anchor="middle">
+          <text x="684" y="157">GPUs</text>
+          <text x="684" y="217">CPUs</text>
+          <text x="684" y="277">Tokens</text>
+        </g>
+
+        <!-- Center: Supply & Demand Clearing Curve -->
+        <rect x="772" y="128" width="160" height="166" rx="10" fill="#fffaf1" stroke="#b87a18" stroke-width="1.8"/>
+        <!-- Axes -->
+        <line x1="794" y1="262" x2="912" y2="262" stroke="#c2b4a0" stroke-width="1.4"/>
+        <line x1="794" y1="152" x2="794" y2="262" stroke="#c2b4a0" stroke-width="1.4"/>
+        <!-- Supply curve (rising) -->
+        <path d="M804 250 Q854 210 904 164" fill="none" stroke="#8a7f70" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Demand curve (falling) -->
+        <path d="M804 164 Q854 210 904 250" fill="none" stroke="#b87a18" stroke-width="2.6" stroke-linecap="round"/>
+        <!-- Equilibrium dot -->
+        <circle cx="854" cy="208" r="6.5" fill="#b87a18" stroke="#fffaf1" stroke-width="2"/>
+        <text x="854" y="284" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2825">P*</text>
+
+        <!-- Bidirectional arrows Supply <-> Clearing <-> Demand -->
+        <g stroke="#b87a18" stroke-width="1.6" fill="none" marker-end="url(#s3-arrow)">
+          <line x1="736" y1="200" x2="766" y2="200"/>
+          <line x1="772" y1="222" x2="742" y2="222"/>
+          <line x1="932" y1="200" x2="962" y2="200"/>
+          <line x1="968" y1="222" x2="938" y2="222"/>
+        </g>
+
+        <!-- Demand column -->
+        <text x="1020" y="114" text-anchor="middle" font-size="12" letter-spacing="1.4" fill="#b87a18">DEMAND</text>
+        <g fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.4">
+          <rect x="968" y="128" width="104" height="46" rx="7"/>
+          <rect x="968" y="188" width="104" height="46" rx="7"/>
+          <rect x="968" y="248" width="104" height="46" rx="7"/>
+        </g>
+        <g fill="#2c2825" font-size="15" font-weight="600" text-anchor="middle">
+          <text x="1020" y="157">Serving</text>
+          <text x="1020" y="217">Agents</text>
+          <text x="1020" y="277">QA</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:15">
+    <p>Human-led coordination can be modelled as a homogeneous firm: central planning, static quota allocations, and headcount that only changes on the order of months to years.</p>
+    <p>That collapses under AI iteration, which can parallelise 1,000× in seconds to minutes — with an appetite for compute and other resources that scales just as fast.</p>
+    <p>Because those resources are finite and contested, it helps to view the system through the lens of economics. There are two core problems to solve: resource allocation (GPUs, CPUs, tokens, human attention) and security. Our job is to design the rules of engagement for this inference economy.</p>
+  </aside>
+</section>
+
+<!-- ==================== ACT II: THE INTERNAL GPU ECONOMY ==================== -->
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The inference economy</div>
+    <h2 class="slide-headline">Three workloads, one shared pool, shifting ratios.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 380" role="img" aria-label="Production serving, research and development, and QA testing competing for the same shared pool of GPUs, CPUs, tokens, and human attention with shifting ratios across peak traffic, off-peak, and release windows">
+      <defs>
+        <marker id="s3b-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif">
+        <!-- Left: 3 Competing Workloads -->
+        <text x="148" y="26" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#b87a18">COMPETING DEMAND</text>
+
+        <rect x="20" y="48" width="256" height="84" rx="10" fill="#2c2825"/>
+        <text x="148" y="96" text-anchor="middle" font-size="18.5" font-weight="600" fill="#faf7f2">Production Serving</text>
+
+        <rect x="20" y="152" width="256" height="84" rx="10" fill="#b87a18"/>
+        <text x="148" y="200" text-anchor="middle" font-size="18.5" font-weight="600" fill="#faf7f2">Research &amp; Dev</text>
+
+        <rect x="20" y="256" width="256" height="84" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="148" y="304" text-anchor="middle" font-size="18.5" font-weight="600" fill="#2c2825">QA &amp; Verification</text>
+
+        <!-- Arrows into shared pool -->
+        <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s3b-arrow)">
+          <path d="M276 90 C320 90, 320 156, 356 156"/>
+          <line x1="276" y1="194" x2="356" y2="194"/>
+          <path d="M276 298 C320 298, 320 232, 356 232"/>
+        </g>
+
+        <!-- Center: Shared Finite Pool -->
+        <text x="478" y="26" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#b87a18">SHARED FINITE POOL</text>
+        <rect x="364" y="48" width="228" height="292" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <g fill="#f1e7d3" stroke="#d9cbb5" stroke-width="1.2">
+          <rect x="386" y="72" width="184" height="50" rx="7"/>
+          <rect x="386" y="136" width="184" height="50" rx="7"/>
+          <rect x="386" y="200" width="184" height="50" rx="7"/>
+          <rect x="386" y="264" width="184" height="50" rx="7"/>
+        </g>
+        <g fill="#2c2825" font-size="17" font-weight="600" text-anchor="middle">
+          <text x="478" y="103">GPUs</text>
+          <text x="478" y="167">CPUs</text>
+          <text x="478" y="231">Tokens</text>
+          <text x="478" y="295">Human Attention</text>
+        </g>
+
+        <!-- Arrow to shifting ratios -->
+        <line x1="592" y1="194" x2="640" y2="194" stroke="#b87a18" stroke-width="1.8" marker-end="url(#s3b-arrow)"/>
+
+        <!-- Right: Dynamic Allocation Ratios across moments -->
+        <text x="875" y="26" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#b87a18">SHIFTING RATIOS OVER TIME</text>
+        <rect x="648" y="48" width="452" height="292" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+
+        <!-- Legend -->
+        <g font-size="12.5" fill="#2c2825">
+          <rect x="680" y="68" width="12" height="12" rx="2" fill="#2c2825"/>
+          <text x="698" y="79">Serving</text>
+          <rect x="782" y="68" width="12" height="12" rx="2" fill="#b87a18"/>
+          <text x="800" y="79">R&amp;D</text>
+          <rect x="866" y="68" width="12" height="12" rx="2" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
+          <text x="884" y="79">QA / Evals</text>
+        </g>
+
+        <!-- 3 stacked bars (width = 392, x = 678..1070) -->
+        <!-- Peak Traffic: 80% Serving, 10% R&D, 10% QA -->
+        <text x="678" y="118" font-size="14" font-weight="600" fill="#2c2825">Peak traffic</text>
+        <rect x="678" y="128" width="314" height="36" rx="4" fill="#2c2825"/>
+        <rect x="996" y="128" width="35" height="36" rx="4" fill="#b87a18"/>
+        <rect x="1035" y="128" width="35" height="36" rx="4" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
+
+        <!-- Off-Peak Night: 25% Serving, 55% R&D, 20% QA -->
+        <text x="678" y="196" font-size="14" font-weight="600" fill="#2c2825">Off-peak window</text>
+        <rect x="678" y="206" width="98" height="36" rx="4" fill="#2c2825"/>
+        <rect x="780" y="206" width="212" height="36" rx="4" fill="#b87a18"/>
+        <rect x="996" y="206" width="74" height="36" rx="4" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
+
+        <!-- Release / Qualification: 50% Serving, 15% R&D, 35% QA -->
+        <text x="678" y="274" font-size="14" font-weight="600" fill="#2c2825">Release &amp; qualification</text>
+        <rect x="678" y="284" width="196" height="36" rx="4" fill="#2c2825"/>
+        <rect x="878" y="284" width="56" height="36" rx="4" fill="#b87a18"/>
+        <rect x="938" y="284" width="132" height="36" rx="4" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:15">
+    <p>Zoom in on what the inference economy actually looks like inside a real serving stack.</p>
+    <p>Three very different workloads are continuously vying for the exact same finite pool of GPUs, CPUs, tokens, and human attention: live production serving, autonomous research and optimisation, and QA/verification.</p>
+    <p>And the ratio they need shifts constantly. At peak traffic, serving dominates. Off-peak, R&amp;D agents should absorb the slack. Ahead of a release, QA and eval qualification spike. Static silos can never match those shifting ratios — you need a market that clears them continuously.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The GPU economy</div>
+    <h2 class="slide-headline">Autoscaling and optimization share one deterministic market.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 380" role="img" aria-label="Deterministic Fleet Planner taking Demand and Pricing, GPU Fleet and Spot Supply, Worker Performance, and SLOs and Research Bids to produce Serving Placement, Research Admission, and Shadow GPU Prices">
+      <defs>
+        <marker id="s4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <!-- Left: Inputs (crisp titles only) -->
+      <text x="155" y="26" text-anchor="middle" font-size="14" letter-spacing="1.4" fill="#b87a18" font-family="Lora, Georgia, serif">OBSERVATIONS</text>
+      <g fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5">
+        <rect x="20" y="48" width="270" height="62" rx="8"/>
+        <rect x="20" y="130" width="270" height="62" rx="8"/>
+        <rect x="20" y="212" width="270" height="62" rx="8"/>
+        <rect x="20" y="294" width="270" height="62" rx="8"/>
+      </g>
+      <g fill="#2c2825" font-family="Lora, Georgia, serif" font-size="18.5" font-weight="600" text-anchor="middle">
+        <text x="155" y="86">Demand &amp; Pricing</text>
+        <text x="155" y="168">GPU Fleet &amp; Spot Supply</text>
+        <text x="155" y="250">Worker Performance</text>
+        <text x="155" y="332">SLOs &amp; Research Bids</text>
+      </g>
+
+      <!-- Arrows Left -> Center -->
+      <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s4-arrow)">
+        <path d="M290 79 C340 79, 340 165, 392 165"/>
+        <path d="M290 161 L392 185"/>
+        <path d="M290 243 L392 215"/>
+        <path d="M290 325 C340 325, 340 235, 392 235"/>
+      </g>
+
+      <!-- Center: Deterministic Planner -->
+      <rect x="400" y="120" width="320" height="160" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+      <text x="560" y="196" text-anchor="middle" font-size="24" font-weight="600" fill="#2c2825" font-family="Lora, Georgia, serif">Deterministic</text>
+      <text x="560" y="226" text-anchor="middle" font-size="24" font-weight="600" fill="#2c2825" font-family="Lora, Georgia, serif">Fleet Planner</text>
+
+      <!-- Arrows Center -> Right -->
+      <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s4-arrow)">
+        <path d="M720 165 C770 165, 770 100, 822 100"/>
+        <path d="M720 200 L822 200"/>
+        <path d="M720 235 C770 235, 770 300, 822 300"/>
+      </g>
+
+      <!-- Right: Outputs (crisp titles only) -->
+      <text x="965" y="26" text-anchor="middle" font-size="14" letter-spacing="1.4" fill="#b87a18" font-family="Lora, Georgia, serif">DECISIONS</text>
+      <g fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5">
+        <rect x="830" y="64" width="270" height="72" rx="8"/>
+        <rect x="830" y="164" width="270" height="72" rx="8"/>
+        <rect x="830" y="264" width="270" height="72" rx="8"/>
+      </g>
+      <g fill="#2c2825" font-family="Lora, Georgia, serif" font-size="18.5" font-weight="600" text-anchor="middle">
+        <text x="965" y="107">Serving Placement</text>
+        <text x="965" y="207">Research Admission</text>
+        <text x="965" y="307">Shadow GPU Prices</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:45">
+    <p>We need a unified decision maker: a fleet planner. Crucially, this piece should be deterministic, not agentic — an LLM hallucinating over the replicas of your GPU fleet is not ideal.</p>
+    <p>You want a single pure optimisation function that reads live demand, billing rates, SLOs, current worker performance, and available capacity (owned sunk hardware, spot markets, and on-demand). It solves a linear program across every offered model, packing workers onto nodes to maximise revenue subject to SLO and hardware penalties.</p>
+    <p>Because every tick is deterministic and logged, you can audit those decisions and replay the decision log to empirically assess the next iteration of the planner before it ever touches production.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">Priced experimentation</div>
+    <h2 class="slide-headline">Optimization agents don't get free GPUs — they bid against serving.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 360" role="img" aria-label="Dynamic GPU fleet utilisation chart over time showing Agent Bids filling off-peak valleys and being preempted when Live Serving spikes to peak capacity, contrasted with a static split line">
+      <g font-family="Lora, Georgia, serif">
+        <!-- Chart area: Agent Bids filling spare fleet capacity -->
+        <rect x="110" y="66" width="900" height="234" fill="#e8cfa0" opacity="0.72"/>
+
+        <!-- Live Serving wave (dark charcoal) -->
+        <path d="M110 300 L110 226 C180 232, 230 248, 300 236 C380 222, 430 74, 530 74 C630 74, 675 218, 765 224 C845 228, 910 142, 1010 156 L1010 300 Z" fill="#2c2825"/>
+
+        <!-- Total capacity ceiling -->
+        <line x1="110" y1="66" x2="1010" y2="66" stroke="#b87a18" stroke-width="2"/>
+        <text x="1022" y="71" font-size="13.5" font-weight="600" fill="#b87a18">Capacity</text>
+
+        <!-- Static split reference line -->
+        <line x1="110" y1="130" x2="1010" y2="130" stroke="#faf7f2" stroke-width="2" stroke-dasharray="7 5" opacity="0.85"/>
+        <line x1="110" y1="130" x2="1010" y2="130" stroke="#6e655b" stroke-width="1.4" stroke-dasharray="7 5"/>
+        <text x="1022" y="135" font-size="13.5" fill="#6e655b">Static Split</text>
+
+        <!-- Axes -->
+        <line x1="110" y1="300" x2="1010" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
+        <line x1="110" y1="44" x2="110" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
+        <text x="560" y="340" text-anchor="middle" font-size="15.5" fill="#6e655b">Time →</text>
+        <text x="50" y="180" text-anchor="middle" font-size="15.5" fill="#6e655b" transform="rotate(-90 50 180)">Fleet GPUs</text>
+
+        <!-- Direct region labels -->
+        <text x="260" y="186" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">Agent Bids</text>
+        <text x="770" y="186" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">Agent Bids</text>
+        <text x="530" y="218" text-anchor="middle" font-size="20" font-weight="600" fill="#faf7f2">Live Serving</text>
+
+        <!-- Peak preemption callout -->
+        <circle cx="530" cy="74" r="5.5" fill="#b87a18" stroke="#faf7f2" stroke-width="2"/>
+        <text x="530" y="48" text-anchor="middle" font-size="14" font-weight="600" fill="#b87a18">Preempted</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:30">
+    <p>A static division of resources between R&amp;D, QA, and production traditionally leaves you with long stretches of idle GPUs — or starves production when customer demand spikes.</p>
+    <p>Funnelling both optimisation bids and live serving through the same planner gate eliminates that waste. Off-peak, agents absorb idle or spot capacity; when live traffic spikes above their bid, serving wins immediately and experiments wait behind the gate.</p>
+    <p>Pricing optimisation work through the exact same internal economy as production workloads turns resource contention into a clean, continuous market signal.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">Alignment</div>
+    <h2 class="slide-headline">An optimization agent succeeds if its speedup pays back its GPU bill.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 360" role="img" aria-label="Economic ROI chart with shaded Profitable Regime above zero and Net Loss Regime below zero, comparing a winning agent that crosses breakeven against an unprofitable agent">
+      <g font-family="Lora, Georgia, serif">
+        <!-- Regime background shading -->
+        <rect x="120" y="44" width="920" height="136" fill="#f1e7d3" opacity="0.72"/>
+        <rect x="120" y="180" width="920" height="120" fill="#2c2825" opacity="0.045"/>
+
+        <!-- Shaded net profit wedge for winning agent -->
+        <path d="M592 180 L1020 68 L1020 180 Z" fill="#b87a18" opacity="0.22"/>
+
+        <!-- Regime labels -->
+        <text x="140" y="72" font-size="13" letter-spacing="1.5" font-weight="600" fill="#b87a18">PROFITABLE REGIME</text>
+        <text x="140" y="286" font-size="13" letter-spacing="1.5" font-weight="600" fill="#8a7f70">NET LOSS REGIME</text>
+
+        <!-- Phase divider (Shipped) -->
+        <line x1="420" y1="44" x2="420" y2="300" stroke="#c2b4a0" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="420" y="34" text-anchor="middle" font-size="13" letter-spacing="1.2" fill="#6e655b">SHIPPED</text>
+
+        <!-- Zero breakeven line -->
+        <line x1="120" y1="180" x2="1040" y2="180" stroke="#2c2825" stroke-width="1.8"/>
+        <text x="106" y="185" text-anchor="end" font-size="15" font-weight="600" fill="#2c2825">$0</text>
+
+        <!-- Axes -->
+        <line x1="120" y1="300" x2="1040" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
+        <line x1="120" y1="44" x2="120" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
+        <text x="580" y="342" text-anchor="middle" font-size="15.5" fill="#6e655b">Time →</text>
+        <text x="52" y="172" text-anchor="middle" font-size="15.5" fill="#6e655b" transform="rotate(-90 52 172)">Net Value ($)</text>
+
+        <!-- Losing agent curve (faint) -->
+        <path d="M120 180 L420 276 L1020 246" fill="none" stroke="#8a7f70" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+        <circle cx="420" cy="276" r="4.5" fill="#8a7f70"/>
+        <circle cx="1020" cy="246" r="5.5" fill="#8a7f70"/>
+        <text x="1008" y="230" text-anchor="end" font-size="16" font-weight="600" fill="#6e655b">Agent B · Net Loss</text>
+
+        <!-- Profitable agent curve (accent) -->
+        <path d="M120 180 L420 225 L1020 68" fill="none" stroke="#b87a18" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="420" cy="225" r="5" fill="#b87a18"/>
+        <circle cx="592" cy="180" r="6.5" fill="#fffaf1" stroke="#b87a18" stroke-width="2.6"/>
+        <circle cx="1020" cy="68" r="6" fill="#b87a18"/>
+
+        <!-- Callouts -->
+        <text x="592" y="160" text-anchor="middle" font-size="14" font-weight="600" fill="#b87a18">Breakeven</text>
+        <text x="1008" y="114" text-anchor="end" font-size="17" font-weight="600" fill="#2c2825">Agent A · Pays Back</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:30">
+    <p>This is the punchline of the economic framing: it aligns autonomous agents without micromanaging them.</p>
+    <p>You give an agent a concrete, forward-looking economic goal — improve TTFT and TPOT on a high-volume model enough to unlock $Z over a forward serving window.</p>
+    <p>Along the way, the agent pays real opportunity cost for every profiling trace, kernel build, and benchmark. Success isn't clever CUDA or PR volume — it's net profit in the synthetic economy. Burn 100 GPU-hours for a 0.2% win and you lose; spend 10 GPU-hours for a 20% gain and you pay back many times over.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The optimization loop</div>
+    <h2 class="slide-headline">From GPU bid to verified production win in one unified loop.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1140 320" role="img" aria-label="Five-stage autonomous inference optimization loop: pinned baseline, persistent RAM sandbox, standardised scoreboards, exact-config evals, and live rollout verification">
+      <defs>
+        <marker id="s7-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif" text-anchor="middle">
+        <rect x="10" y="70" width="196" height="128" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="108" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">01</text>
+        <text x="108" y="146" font-size="18" font-weight="600" fill="#2c2825">Pinned Baseline</text>
+
+        <rect x="240" y="70" width="196" height="128" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="338" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">02</text>
+        <text x="338" y="146" font-size="18" font-weight="600" fill="#2c2825">RAM Sandbox</text>
+
+        <rect x="470" y="70" width="196" height="128" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="568" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">03</text>
+        <text x="568" y="146" font-size="18" font-weight="600" fill="#2c2825">Scoreboards</text>
+
+        <rect x="700" y="70" width="196" height="128" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="798" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">04</text>
+        <text x="798" y="146" font-size="18" font-weight="600" fill="#2c2825">Exact Evals</text>
+
+        <rect x="930" y="70" width="196" height="128" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="1028" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">05</text>
+        <text x="1028" y="146" font-size="18" font-weight="600" fill="#2c2825">Promote Live</text>
+      </g>
+
+      <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s7-arrow)">
+        <line x1="206" y1="134" x2="234" y2="134"/>
+        <line x1="436" y1="134" x2="464" y2="134"/>
+        <line x1="666" y1="134" x2="694" y2="134"/>
+        <line x1="896" y1="134" x2="924" y2="134"/>
+      </g>
+
+      <path d="M1028 198 V264 H108 V204" stroke="#b87a18" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#s7-arrow)"/>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="2:00">
+    <p>Ground the theory in what an optimization agent actually does once it wins GPUs.</p>
+    <ul>
+      <li><strong>Anchor:</strong> Pin the exact live production image and config on the Pareto frontier so every claim is measured against reality.</li>
+      <li><strong>RAM Sandbox:</strong> Hold model weights in shared memory (<code>/dev/shm</code>) inside a persistent GPU sandbox. That turns a 10-minute cold start into a seconds-long inner loop for testing flags, kernels, and GPU profiler traces.</li>
+      <li><strong>Scoreboards:</strong> Benchmark on canonical E2E workloads plus isolated single-box prefill and decode halves, then qualify against real-traffic shapes — with strict baseline-drift checks so a noisy or throttled GPU box never creates a fake win.</li>
+      <li><strong>Exact Evals:</strong> Run correctness, tool-calling, and KL-divergence checks on the <em>exact</em> candidate config hash before opening a PR.</li>
+      <li><strong>Promote &amp; Verify:</strong> Ship the change, verify the speedup actually transfers to live production metrics, and promote it to the new baseline.</li>
+    </ul>
+    <p><strong>Transition:</strong> Now suppose your agent finds a verified 15% speedup. What happens next? It hits a completely different wall.</p>
+  </aside>
+</section>
+
+<!-- ==================== ACT III: AGENTIC SOFTWARE DELIVERY ==================== -->
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">Software delivery</div>
+    <h2 class="slide-headline">A 15% speedup stuck in PR review earns $0.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 340" role="img" aria-label="Git-style diagram showing many optimisation branches splitting off main and wandering into lost dead ends with question marks, unable to cross the gap to Production">
+      <g font-family="Lora, Georgia, serif">
+        <!-- Main trunk on far left -->
+        <line x1="56" y1="176" x2="184" y2="176" stroke="#2c2825" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="72" cy="176" r="7" fill="#2c2825"/>
+        <circle cx="136" cy="176" r="7" fill="#2c2825"/>
+        <circle cx="184" cy="176" r="7" fill="#2c2825"/>
+        <text x="112" y="210" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2825" font-family="SF Mono, Menlo, monospace">main</text>
+
+        <!-- Lost, wandering optimisation branches -->
+        <!-- Branch 1: wanders high and curls back confused -->
+        <path d="M184 176 C220 176, 235 66, 330 66 C420 66, 445 108, 495 92 C530 80, 540 52, 578 62" fill="none" stroke="#b87a18" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="330" cy="66" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.5"/>
+        <circle cx="578" cy="62" r="14" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="578" y="68" text-anchor="middle" font-size="15" font-weight="600" fill="#b87a18">?</text>
+        <text x="330" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2825">+15% TTFT</text>
+
+        <!-- Branch 2: splits off branch 1, wanders toward chasm and stops -->
+        <path d="M330 66 C390 66, 410 132, 515 132 C580 132, 620 116, 668 126" fill="none" stroke="#b87a18" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+        <circle cx="668" cy="126" r="14" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="668" y="132" text-anchor="middle" font-size="15" font-weight="600" fill="#b87a18">?</text>
+        <text x="515" y="120" text-anchor="middle" font-size="13.5" font-weight="600" fill="#6e655b">+22% TPOT</text>
+
+        <!-- Branch 3: goes straightish, loops around itself -->
+        <path d="M184 176 C270 176, 310 184, 390 184 C450 184, 465 150, 425 150 C395 150, 405 204, 495 204 C550 204, 585 186, 636 188" fill="none" stroke="#b87a18" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="636" cy="188" r="14" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="636" y="194" text-anchor="middle" font-size="15" font-weight="600" fill="#b87a18">?</text>
+        <text x="526" y="224" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2825">+18% KV Cache</text>
+
+        <!-- Branch 4: drops down and stalls -->
+        <path d="M136 176 C185 176, 200 264, 305 264 C390 264, 420 242, 474 268" fill="none" stroke="#b87a18" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="305" cy="264" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.5"/>
+        <circle cx="474" cy="268" r="14" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="474" y="274" text-anchor="middle" font-size="15" font-weight="600" fill="#b87a18">?</text>
+        <text x="305" y="294" text-anchor="middle" font-size="14" font-weight="600" fill="#2c2825">+12% FP8</text>
+
+        <!-- Branch 5: splits off branch 4, drifts bottom right -->
+        <path d="M305 264 C370 264, 410 302, 540 296 C600 293, 628 262, 668 266" fill="none" stroke="#8a7f70" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+        <circle cx="668" cy="266" r="14" fill="#fffaf1" stroke="#8a7f70" stroke-width="1.8"/>
+        <text x="668" y="272" text-anchor="middle" font-size="15" font-weight="600" fill="#8a7f70">?</text>
+        <text x="565" y="316" text-anchor="middle" font-size="13.5" fill="#6e655b">+14% Kernel</text>
+
+        <!-- The Chasm / Wall -->
+        <line x1="744" y1="36" x2="744" y2="306" stroke="#c2b4a0" stroke-width="2" stroke-dasharray="8 6"/>
+
+        <!-- Distant Production island on the right -->
+        <rect x="836" y="106" width="244" height="136" rx="14" fill="#2c2825"/>
+        <text x="958" y="168" text-anchor="middle" font-size="22" font-weight="600" fill="#faf7f2">Production</text>
+        <text x="958" y="204" text-anchor="middle" font-size="18" font-weight="600" fill="#e8cfa0">$0 earned</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="0:45">
+    <p>Speeding up experimentation and code generation only moves the bottleneck downstream to software delivery.</p>
+    <p>Agents can generate a stack of verified 10–20% optimisations overnight, only for them to pile up behind a narrow human PR review queue while production earns $0 from them.</p>
+    <p>At Doubleword, a huge share of our engineering focus has been solving this second half: how do you ship autonomous changes at AI speed without turning humans into rubber stamps or breaking production?</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The bottleneck</div>
+    <h2 class="slide-headline">When AI writes the code, human diff review becomes the queue.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 260" role="img" aria-label="Software delivery pipeline showing human diff review as the bottleneck between AI implementation and release">
+      <defs>
+        <marker id="s9-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif" text-anchor="middle">
+        <rect x="20" y="54" width="180" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="110" y="102" font-size="18" font-weight="600" fill="#2c2825">Human Intent</text>
+
+        <rect x="245" y="54" width="200" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="345" y="102" font-size="18" font-weight="600" fill="#2c2825">AI Implementation</text>
+
+        <!-- Bottleneck box -->
+        <rect x="490" y="42" width="240" height="108" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2.6"/>
+        <text x="610" y="103" font-size="20" font-weight="600" fill="#2c2825">Human Diff Review</text>
+
+        <rect x="775" y="54" width="145" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="847" y="102" font-size="18" font-weight="600" fill="#2c2825">Staged Release</text>
+
+        <rect x="965" y="54" width="135" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="1032" y="102" font-size="18" font-weight="600" fill="#2c2825">Live Ops</text>
+      </g>
+
+      <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s9-arrow)">
+        <line x1="200" y1="96" x2="239" y2="96"/>
+        <line x1="445" y1="96" x2="484" y2="96"/>
+        <line x1="730" y1="96" x2="769" y2="96"/>
+        <line x1="920" y1="96" x2="959" y2="96"/>
+      </g>
+
+      <path d="M1032 138 V204 H110 V144" stroke="#b87a18" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#s9-arrow)"/>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:45">
+    <p>Traditional code review worked because a human author built deep mental context while writing the code, and a second human brought a fresh perspective.</p>
+    <p>When agents write the implementation, changes arrive faster than people can reconstruct intent and edge cases. Skimming diffs gives you the <em>illusion</em> of safety without real evidence. Faster code generation is not faster delivery — the only outcome that counts is a useful change safely reaching users.</p>
+    <p>So the goal isn't "train engineers to read PRs faster." The goal is designing a delivery system where automated evidence earns trust — moving human judgement earlier into objectives, constraints, and acceptance criteria.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">Automated evidence</div>
+    <h2 class="slide-headline">Specialized reviewers by default. Humans for irreversible risk.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 380" role="img" aria-label="Pull request routed through five specialist agent reviewers and a deterministic policy broker, splitting into autonomous staged rollout or human approval for four irreversible classes">
+      <defs>
+        <marker id="s10-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif">
+        <!-- PR node -->
+        <rect x="16" y="150" width="124" height="80" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="78" y="196" text-anchor="middle" font-size="18" font-weight="600" fill="#2c2825">Pull Request</text>
+
+        <!-- 5 Specialist Reviewers -->
+        <text x="315" y="26" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#b87a18">SPECIALIST REVIEWERS</text>
+        <g fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.4">
+          <rect x="200" y="42" width="230" height="48" rx="7"/>
+          <rect x="200" y="102" width="230" height="48" rx="7"/>
+          <rect x="200" y="162" width="230" height="48" rx="7"/>
+          <rect x="200" y="222" width="230" height="48" rx="7"/>
+          <rect x="200" y="282" width="230" height="48" rx="7"/>
+        </g>
+        <g fill="#2c2825" font-size="16" font-weight="600" text-anchor="middle">
+          <text x="315" y="72">Correctness</text>
+          <text x="315" y="132">Security</text>
+          <text x="315" y="192">Architecture</text>
+          <text x="315" y="252">Infrastructure</text>
+          <text x="315" y="312">Production Effect</text>
+        </g>
+
+        <!-- Fan-out & fan-in arrows -->
+        <g stroke="#c2b4a0" stroke-width="1.5" fill="none">
+          <path d="M140 190 C168 190, 168 66, 198 66"/>
+          <path d="M140 190 C168 190, 168 126, 198 126"/>
+          <path d="M140 190 L198 190"/>
+          <path d="M140 190 C168 190, 168 246, 198 246"/>
+          <path d="M140 190 C168 190, 168 306, 198 306"/>
+
+          <path d="M430 66 C460 66, 460 190, 492 190"/>
+          <path d="M430 126 C460 126, 460 190, 492 190"/>
+          <path d="M430 190 L492 190"/>
+          <path d="M430 246 C460 246, 460 190, 492 190"/>
+          <path d="M430 306 C460 306, 460 190, 492 190"/>
+        </g>
+
+        <!-- Deterministic Policy Broker -->
+        <rect x="498" y="134" width="224" height="112" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="610" y="197" text-anchor="middle" font-size="21" font-weight="600" fill="#2c2825">Policy Broker</text>
+
+        <!-- Branch arrows -->
+        <path d="M722 162 C762 162, 762 96, 798 96" stroke="#b87a18" stroke-width="2" fill="none" marker-end="url(#s10-arrow)"/>
+        <path d="M722 218 C762 218, 762 268, 798 268" stroke="#2c2825" stroke-width="2" fill="none" marker-end="url(#s10-arrow)"/>
+
+        <!-- Top branch: Auto-ship -->
+        <rect x="806" y="48" width="294" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.6"/>
+        <text x="953" y="103" text-anchor="middle" font-size="19.5" font-weight="600" fill="#2c2825">Autonomous Release</text>
+
+        <!-- Bottom branch: Human gate -->
+        <rect x="806" y="176" width="294" height="176" rx="10" fill="#fffaf1" stroke="#2c2825" stroke-width="1.8"/>
+        <text x="832" y="210" font-size="13" letter-spacing="1.4" fill="#2c2825">HUMAN GATE</text>
+        <g font-size="16" font-weight="600" fill="#2c2825">
+          <text x="832" y="244">· Data removal</text>
+          <text x="832" y="272">· Pricing &amp; billing</text>
+          <text x="832" y="300">· Live capacity</text>
+          <text x="832" y="328">· The rules</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="2:00">
+    <p>Here is a concrete pattern any engineering team can adopt immediately.</p>
+    <p>First, don't ask one generic "AI reviewer" to LGTM a PR. Split review into dedicated specialist reviewers, each answering a single crisp question — correctness, security, architecture, infrastructure, production effect — and require them to <em>prove</em> findings with tests or config renders before blocking.</p>
+    <p>Second, enforce what agents are allowed to approve in a <strong>deterministic broker</strong> outside the prompt, while letting domain owners set hold or proxy review policies.</p>
+    <p>Third, draw a bright, non-negotiable line for <strong>human-only approval</strong>: irreversible data deletion, customer billing, tearing down live serving capacity, or modifying the review and security rules themselves.</p>
+    <p>Notice: removing routine sign-off does not remove accountability. Humans remain accountable for the objectives, the invariants, and the delivery system.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The bitter lesson of environments</div>
+    <h2 class="slide-headline">Curation fades as models improve. Boundaries stay.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 360" role="img" aria-label="Area chart over model capability showing hand-curated scaffolding shrinking over time while permanent environment boundaries stay constant">
+      <g font-family="Lora, Georgia, serif">
+        <!-- Axes -->
+        <line x1="110" y1="300" x2="1050" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
+        <line x1="110" y1="36" x2="110" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
+        <text x="580" y="344" text-anchor="middle" font-size="15.5" fill="#6e655b">Model Capability →</text>
+        <text x="48" y="170" text-anchor="middle" font-size="15" fill="#6e655b" transform="rotate(-90 48 170)">System Effort</text>
+
+        <!-- Permanent bottom layer -->
+        <rect x="112" y="186" width="934" height="113" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.6"/>
+        <text x="579" y="250" text-anchor="middle" font-size="22" font-weight="600" fill="#2c2825">Environment Physics</text>
+
+        <!-- Tapering top layer: Curation -->
+        <path d="M112 52 C360 54, 620 120, 1046 172 L1046 186 L112 186 Z" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <text x="160" y="128" font-size="22" font-weight="600" fill="#6e655b">Curation &amp; Scaffolding</text>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:30">
+    <p>Today, our agent environments are heavily curated — explicit skills, structured harnesses, tight step-by-step loops.</p>
+    <p>As frontier models improve, most of that scaffolding will fall away. Don't over-invest in micromanaging <em>how</em> agents think; invest in the physics of the environment they operate inside — the market prices, the verification gates, and the hard security boundaries.</p>
+  </aside>
+</section>
+
+<!-- ==================== ACT IV: SECURITY CAVEATS & THE FLYWHEEL ==================== -->
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">Security caveat · Isolation</div>
+    <h2 class="slide-headline">Agents never get human credentials.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 360" role="img" aria-label="Two-sided enforcement architecture where narrow ephemeral agent personas pass through cluster admission and network policy, blocked from admin, SSH, serving secrets, and host namespaces">
+      <defs>
+        <marker id="s12-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif">
+        <!-- Left: Ephemeral personas -->
+        <text x="132" y="34" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#b87a18">EPHEMERAL PERSONAS</text>
+        <g fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5">
+          <rect x="30" y="56" width="204" height="52" rx="8"/>
+          <rect x="30" y="122" width="204" height="52" rx="8"/>
+          <rect x="30" y="188" width="204" height="52" rx="8"/>
+          <rect x="30" y="254" width="204" height="52" rx="8"/>
+        </g>
+        <g fill="#2c2825" font-size="17" font-weight="600" text-anchor="middle" font-family="SF Mono, Menlo, monospace">
+          <text x="132" y="88">observe</text>
+          <text x="132" y="154">develop</text>
+          <text x="132" y="220">data</text>
+          <text x="132" y="286">respond</text>
+        </g>
+
+        <!-- Arrows to enforcement -->
+        <g stroke="#b87a18" stroke-width="1.6" fill="none" marker-end="url(#s12-arrow)">
+          <line x1="234" y1="82" x2="310" y2="122"/>
+          <line x1="234" y1="148" x2="310" y2="148"/>
+          <line x1="234" y1="214" x2="310" y2="214"/>
+          <line x1="234" y1="280" x2="310" y2="240"/>
+        </g>
+
+        <!-- Middle: Two-sided enforcement -->
+        <text x="458" y="34" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#b87a18">ENFORCEMENT</text>
+        <rect x="318" y="56" width="280" height="72" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="458" y="99" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">Cluster Admission</text>
+
+        <rect x="318" y="146" width="280" height="72" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="458" y="189" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">GPU &amp; Bid Caps</text>
+
+        <rect x="318" y="236" width="280" height="72" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
+        <text x="458" y="279" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">Network Policy</text>
+
+        <!-- Hard wall divider -->
+        <line x1="678" y1="42" x2="678" y2="332" stroke="#2c2825" stroke-width="3" stroke-dasharray="8 6"/>
+        <rect x="646" y="160" width="64" height="40" rx="6" fill="#2c2825"/>
+        <text x="678" y="185" text-anchor="middle" font-size="12" letter-spacing="1" fill="#faf7f2" font-weight="600">DENY</text>
+
+        <!-- Right: Off-limits -->
+        <text x="900" y="34" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#2c2825">BLOCKED</text>
+        <g fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5">
+          <rect x="752" y="64" width="296" height="54" rx="8"/>
+          <rect x="752" y="132" width="296" height="54" rx="8"/>
+          <rect x="752" y="200" width="296" height="54" rx="8"/>
+          <rect x="752" y="268" width="296" height="54" rx="8"/>
+        </g>
+        <g fill="#6e655b" font-size="17" font-weight="600" text-anchor="middle">
+          <text x="900" y="97">Admin &amp; Deploy</text>
+          <text x="900" y="165">SSH &amp; Devices</text>
+          <text x="900" y="233">Serving Secrets</text>
+          <text x="900" y="301">Other Volumes</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:30">
+    <p>Now the essential caveat: AI has made the world much less friendly, and none of this is safe if an autonomous agent — or a prompt injection — can pivot into production.</p>
+    <p>Never hand an autonomous agent a human token or broad cluster privileges. Give every agent a narrow, ephemeral identity (<code>observe</code>, <code>develop</code>, <code>data</code>, <code>respond</code> — deliberately no <code>admin</code>) with single-use credentials that die with the pod.</p>
+    <p>Enforce isolation in <strong>two independent layers</strong> (cluster admission + network policy) so a mistake in one layer cannot open the cluster. Lock down optimization sandboxes to read-only model weights, no host namespaces, strict caps on GPUs and max bid, and zero access to serving secrets.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="slide-eyebrow">The flywheel</div>
+    <h2 class="slide-headline">Get the environment right, and cheap tokens become fuel on the fire.</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 340" role="img" aria-label="Self-reinforcing inference economy flywheel: right environment enables agents to optimize and ship continuously, producing faster cheaper inference, which fuels more autonomous intelligence">
+      <defs>
+        <marker id="s14-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif">
+        <!-- Top -->
+        <rect x="370" y="24" width="380" height="72" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="560" y="67" text-anchor="middle" font-size="21" font-weight="600" fill="#2c2825">The Right Environment</text>
+
+        <!-- Right -->
+        <rect x="780" y="135" width="300" height="72" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="930" y="178" text-anchor="middle" font-size="20" font-weight="600" fill="#2c2825">Autonomous Optimisation</text>
+
+        <!-- Bottom -->
+        <rect x="370" y="246" width="380" height="72" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="560" y="289" text-anchor="middle" font-size="21" font-weight="600" fill="#2c2825">Faster, Cheaper Inference</text>
+
+        <!-- Left -->
+        <rect x="40" y="135" width="300" height="72" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="190" y="178" text-anchor="middle" font-size="20" font-weight="600" fill="#2c2825">Abundant Intelligence</text>
+
+        <!-- Center label -->
+        <text x="560" y="178" text-anchor="middle" font-size="18" font-style="italic" fill="#6e655b">Compounding loop</text>
+      </g>
+
+      <!-- Curved loop arrows -->
+      <g stroke="#b87a18" stroke-width="2" fill="none" marker-end="url(#s14-arrow)">
+        <path d="M750 59 C875 59, 930 84, 930 122"/>
+        <path d="M930 212 C930 258, 875 283, 758 283"/>
+        <path d="M370 283 C245 283, 190 258, 190 220"/>
+        <path d="M190 130 C190 84, 245 59, 362 59"/>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:00">
+    <p>Bring the whole talk full circle.</p>
+    <p>Without the right environment, abundant intelligence just creates unreviewed PRs, wasted GPU-hours, and security exposure.</p>
+    <p><em>With</em> the right environment — a deterministic GPU economy, automated delivery evidence, and hard security boundaries — cheap tokens become fuel on the fire. Abundant intelligence continuously improves the very inference infrastructure that produces it.</p>
+    <p>That is what we are building at Doubleword. Thank you — happy to take questions!</p>
+  </aside>
+</section>

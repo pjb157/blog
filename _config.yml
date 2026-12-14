@@ -22,6 +22,13 @@ collections:
   posts:
     output: true
     permalink: /:title/
+  # Slide decks. Off in the published site; _config.slides.yml turns them on locally.
+  slides:
+    output: false
+    permalink: /slides/:name/
+
+# Shows the slides link in the nav. Set by _config.slides.yml.
+show_slides: false
 
 # Defaults
 defaults:

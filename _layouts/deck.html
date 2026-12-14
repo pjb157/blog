@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>{{ page.title }} | {{ page.brand | default: site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/slides.css' | relative_url }}">
+  <link rel="icon" type="image/x-icon" href="{{ '/assets/images/favicon.ico' | relative_url }}">
+</head>
+<body class="deck-body{% if page.footer_logo or page.footer_right %} deck-has-footer{% endif %}">
+  <div class="deck-workspace">
+    <div class="deck"{% if page.footer_logo %} data-footer-logo="{{ page.footer_logo | relative_url }}"{% endif %}{% if page.footer_right %} data-footer-right="{{ page.footer_right }}"{% endif %}>
+      {{ content }}
+    </div>
+
+    <aside class="deck-notes-panel" aria-label="Speaker notes" hidden>
+      <div class="deck-notes-header">
+        <span class="deck-notes-title">Speaker notes</span>
+        <span class="deck-notes-timing"></span>
+      </div>
+      <div class="deck-notes-body"></div>
+      <div class="deck-notes-footer">
+        <div class="deck-notes-next"></div>
+        <div class="deck-notes-keys">← / → navigate · N notes · F fullscreen</div>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="deck-chrome" aria-label="Slide controls">
+    <a href="{{ '/slides' | relative_url }}" class="deck-home">{{ page.brand | default: site.title }}</a>
+    <div class="deck-chrome-right">
+      <button type="button" class="deck-notes-toggle" aria-pressed="false" title="Toggle speaker notes (N)">Notes</button>
+      <span class="deck-count" aria-live="polite"></span>
+    </div>
+  </nav>
+
+  {% if page.data %}
+  <script id="deck-data" type="application/json">{{ site.data.slides[page.data] | jsonify }}</script>
+  {% endif %}
+  <script src="{{ '/assets/js/slides.js' | relative_url }}"></script>
+</body>
+</html>
