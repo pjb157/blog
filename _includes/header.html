@@ -5,6 +5,7 @@
     <ul class="nav-links">
       <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>home</a></li>
       <li><a href="{{ '/posts' | relative_url }}" {% if page.url == '/posts/' or page.url == '/posts' %}class="active"{% endif %}>posts</a></li>
+      {% if site.show_slides %}<li><a href="{{ '/slides' | relative_url }}" {% if page.url == '/slides/' %}class="active"{% endif %}>slides</a></li>{% endif %}
       <li><a href="{{ '/about' | relative_url }}" {% if page.url == '/about/' or page.url == '/about' %}class="active"{% endif %}>about</a></li>
     </ul>
 

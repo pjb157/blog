@@ -4,6 +4,7 @@ title: slides
 permalink: /slides/
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/slides.css' | relative_url }}">
 <div class="deck-list">
   {% assign decks = site.slides | where: "layout", "deck" | sort: "date" | reverse %}
   {% for deck in decks %}
