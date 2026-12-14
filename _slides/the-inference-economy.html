@@ -21,59 +21,53 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The problem</div>
-    <h2 class="slide-headline">Inference is easy to measure and hard to operate.</h2>
+    <h2 class="slide-headline">Inference is measurable</h2>
   </div>
   <figure class="slide-figure">
-    <svg viewBox="0 0 1120 360" role="img" aria-label="Two side-by-side inference charts: a clean latency versus cost Pareto frontier on the left showing verifiable metrics, and a silent degradation chart on the right showing HTTP 200 staying flat while model quality drops">
+    <svg viewBox="0 0 1120 360" role="img" aria-label="Two side-by-side inference charts: a Latency versus Cost Pareto frontier on the left, and a Throughput versus Eval Score scatter plot with a Quality Floor on the right showing fast regressions falling below quality">
       <g font-family="Lora, Georgia, serif">
-        <!-- LEFT CHART: Verifiable Frontier (Latency vs Cost) -->
-        <text x="84" y="34" font-size="18" font-weight="600" fill="#2c2825">Clear Ground Truth</text>
+        <!-- LEFT CHART: Latency vs Cost Pareto Frontier -->
+        <line x1="84" y1="296" x2="500" y2="296" stroke="#c2b4a0" stroke-width="1.8"/>
+        <line x1="84" y1="42" x2="84" y2="296" stroke="#c2b4a0" stroke-width="1.8"/>
+        <text x="292" y="338" text-anchor="middle" font-size="14.5" fill="#6e655b">Latency (TTFT / TPOT) â†’</text>
+        <text x="34" y="169" text-anchor="middle" font-size="14.5" fill="#6e655b" transform="rotate(-90 34 169)">$ / Token</text>
 
-        <!-- Axes -->
-        <line x1="84" y1="294" x2="500" y2="294" stroke="#c2b4a0" stroke-width="1.8"/>
-        <line x1="84" y1="62" x2="84" y2="294" stroke="#c2b4a0" stroke-width="1.8"/>
-        <text x="292" y="336" text-anchor="middle" font-size="14.5" fill="#6e655b">Latency (TTFT / TPOT) â†’</text>
-        <text x="34" y="178" text-anchor="middle" font-size="14.5" fill="#6e655b" transform="rotate(-90 34 178)">$ / Token</text>
+        <path d="M126 68 C160 188, 250 244, 476 266 L476 296 L126 296 Z" fill="#f1e7d3" opacity="0.55"/>
+        <path d="M126 68 C160 188, 250 244, 476 266" fill="none" stroke="#b87a18" stroke-width="3.6" stroke-linecap="round"/>
 
-        <!-- Shaded achievable region under/right of frontier -->
-        <path d="M126 84 C160 198, 250 248, 476 268 L476 294 L126 294 Z" fill="#f1e7d3" opacity="0.55"/>
-
-        <!-- Pareto frontier curve -->
-        <path d="M126 84 C160 198, 250 248, 476 268" fill="none" stroke="#b87a18" stroke-width="3.6" stroke-linecap="round"/>
-
-        <!-- Measured candidate dots -->
-        <circle cx="192" cy="186" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
-        <circle cx="282" cy="236" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
-        <circle cx="386" cy="258" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
-
-        <!-- Target point -->
-        <circle cx="236" cy="216" r="8" fill="#b87a18" stroke="#fffaf1" stroke-width="2.4"/>
-        <text x="252" y="200" font-size="15" font-weight="600" fill="#b87a18">Pareto Frontier</text>
+        <circle cx="192" cy="176" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
+        <circle cx="282" cy="230" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
+        <circle cx="386" cy="256" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
+        <circle cx="236" cy="208" r="8" fill="#b87a18" stroke="#fffaf1" stroke-width="2.4"/>
+        <text x="254" y="192" font-size="15" font-weight="600" fill="#b87a18">Pareto Frontier</text>
 
         <!-- Vertical divider -->
-        <line x1="560" y1="40" x2="560" y2="316" stroke="#e5ddd3" stroke-width="1.5"/>
+        <line x1="560" y1="32" x2="560" y2="316" stroke="#e5ddd3" stroke-width="1.5"/>
 
-        <!-- RIGHT CHART: Silent Degradation -->
-        <text x="640" y="34" font-size="18" font-weight="600" fill="#2c2825">Silent Failure Modes</text>
+        <!-- RIGHT CHART: Throughput vs Eval Score (Quality Floor) -->
+        <!-- Below-floor danger zone -->
+        <rect x="640" y="166" width="420" height="130" fill="#2c2825" opacity="0.045"/>
 
-        <!-- Axes -->
-        <line x1="640" y1="294" x2="1040" y2="294" stroke="#c2b4a0" stroke-width="1.8"/>
-        <line x1="640" y1="62" x2="640" y2="294" stroke="#c2b4a0" stroke-width="1.8"/>
-        <text x="840" y="336" text-anchor="middle" font-size="14.5" fill="#6e655b">Time â†’</text>
+        <line x1="640" y1="296" x2="1060" y2="296" stroke="#c2b4a0" stroke-width="1.8"/>
+        <line x1="640" y1="42" x2="640" y2="296" stroke="#c2b4a0" stroke-width="1.8"/>
+        <text x="850" y="338" text-anchor="middle" font-size="14.5" fill="#6e655b">Throughput (tok/s) â†’</text>
+        <text x="596" y="169" text-anchor="middle" font-size="14.5" fill="#6e655b" transform="rotate(-90 596 169)">Eval Score</text>
 
-        <!-- Flat HTTP 200 line -->
-        <line x1="640" y1="108" x2="980" y2="108" stroke="#8a7f70" stroke-width="2.6" stroke-dasharray="7 5"/>
-        <text x="992" y="113" font-size="14.5" font-weight="600" fill="#6e655b">HTTP 200</text>
+        <!-- Quality floor line -->
+        <line x1="640" y1="166" x2="1060" y2="166" stroke="#2c2825" stroke-width="1.8" stroke-dasharray="6 5"/>
+        <text x="1054" y="154" text-anchor="end" font-size="13.5" font-weight="600" fill="#2c2825">Quality Floor</text>
 
-        <!-- Quality drop curve -->
-        <path d="M640 120 L768 120 C816 120, 836 226, 892 238 L980 244" fill="none" stroke="#b87a18" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="980" cy="244" r="6" fill="#b87a18"/>
-        <text x="992" y="249" font-size="14.5" font-weight="600" fill="#b87a18">Quality</text>
+        <!-- Valid configs above floor -->
+        <circle cx="710" cy="96" r="7" fill="#fffaf1" stroke="#2c2825" stroke-width="2.2"/>
+        <circle cx="764" cy="108" r="7" fill="#fffaf1" stroke="#2c2825" stroke-width="2.2"/>
+        <circle cx="826" cy="92" r="8" fill="#b87a18" stroke="#fffaf1" stroke-width="2.2"/>
+        <circle cx="888" cy="118" r="7" fill="#fffaf1" stroke="#2c2825" stroke-width="2.2"/>
+        <text x="826" y="72" text-anchor="middle" font-size="14" font-weight="600" fill="#b87a18">Valid Win</text>
 
-        <!-- Vertical marker at degradation onset -->
-        <line x1="768" y1="74" x2="768" y2="294" stroke="#c2b4a0" stroke-width="1.4" stroke-dasharray="4 4"/>
-        <text x="768" y="66" text-anchor="middle" font-size="12.5" letter-spacing="1.2" fill="#8a7f70">CHANGE</text>
+        <!-- Fast but degraded configs below floor -->
+        <circle cx="952" cy="222" r="7" fill="#8a7f70"/>
+        <circle cx="1012" cy="248" r="8" fill="#2c2825"/>
+        <text x="1012" y="276" text-anchor="end" font-size="14" font-weight="600" fill="#6e655b">Fast, HTTP 200, Degraded</text>
       </g>
     </svg>
   </figure>
@@ -86,8 +80,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The shift</div>
-    <h2 class="slide-headline">From homogeneous firms to internal economies.</h2>
+    <h2 class="slide-headline">Modelling the environment</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 380" role="img" aria-label="Comparison of a top-down firm with queues on the left versus a decentralised internal economy of agents with priced resources and boundaries on the right">
@@ -187,8 +180,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The inference economy</div>
-    <h2 class="slide-headline">Three workloads, one shared pool, shifting ratios.</h2>
+    <h2 class="slide-headline">What is the currency of our economy?</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 380" role="img" aria-label="Production serving, research and development, and QA testing competing for the same shared pool of GPUs, CPUs, tokens, and human attention with shifting ratios across peak traffic, off-peak, and release windows">
@@ -280,11 +272,10 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The GPU economy</div>
-    <h2 class="slide-headline">Autoscaling and optimization share one deterministic market.</h2>
+    <h2 class="slide-headline">Decision making</h2>
   </div>
   <figure class="slide-figure">
-    <svg viewBox="0 0 1120 380" role="img" aria-label="Deterministic Fleet Planner taking Demand and Pricing, GPU Fleet and Spot Supply, Worker Performance, and SLOs and Research Bids to produce Serving Placement, Research Admission, and Shadow GPU Prices">
+    <svg viewBox="0 0 1120 380" role="img" aria-label="Deterministic Planner taking Demand and Pricing, Owned and Spot GPUs, Worker Performance, and SLOs and Research Bids to produce Serving Placement, Research Admission, and Live GPU Pricing">
       <defs>
         <marker id="s4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
@@ -300,7 +291,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
       </g>
       <g fill="#2c2825" font-family="Lora, Georgia, serif" font-size="18.5" font-weight="600" text-anchor="middle">
         <text x="155" y="86">Demand &amp; Pricing</text>
-        <text x="155" y="168">GPU Fleet &amp; Spot Supply</text>
+        <text x="155" y="168">Owned &amp; Spot GPUs</text>
         <text x="155" y="250">Worker Performance</text>
         <text x="155" y="332">SLOs &amp; Research Bids</text>
       </g>
@@ -316,7 +307,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
       <!-- Center: Deterministic Planner -->
       <rect x="400" y="120" width="320" height="160" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
       <text x="560" y="196" text-anchor="middle" font-size="24" font-weight="600" fill="#2c2825" font-family="Lora, Georgia, serif">Deterministic</text>
-      <text x="560" y="226" text-anchor="middle" font-size="24" font-weight="600" fill="#2c2825" font-family="Lora, Georgia, serif">Fleet Planner</text>
+      <text x="560" y="226" text-anchor="middle" font-size="24" font-weight="600" fill="#2c2825" font-family="Lora, Georgia, serif">Planner</text>
 
       <!-- Arrows Center -> Right -->
       <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s4-arrow)">
@@ -335,7 +326,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
       <g fill="#2c2825" font-family="Lora, Georgia, serif" font-size="18.5" font-weight="600" text-anchor="middle">
         <text x="965" y="107">Serving Placement</text>
         <text x="965" y="207">Research Admission</text>
-        <text x="965" y="307">Shadow GPU Prices</text>
+        <text x="965" y="307">Live GPU Pricing</text>
       </g>
     </svg>
   </figure>
@@ -348,8 +339,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">Priced experimentation</div>
-    <h2 class="slide-headline">Optimization agents bid for GPUs against live serving.</h2>
+    <h2 class="slide-headline">Optimisation work improves utilisation</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 360" role="img" aria-label="Dynamic GPU fleet utilisation chart over time showing Agent Bids filling off-peak valleys and being preempted when Live Serving spikes to peak capacity, contrasted with a static split line">
@@ -373,7 +363,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
         <line x1="110" y1="300" x2="1010" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
         <line x1="110" y1="44" x2="110" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
         <text x="560" y="340" text-anchor="middle" font-size="15.5" fill="#6e655b">Time â†’</text>
-        <text x="50" y="180" text-anchor="middle" font-size="15.5" fill="#6e655b" transform="rotate(-90 50 180)">Fleet GPUs</text>
+        <text x="50" y="180" text-anchor="middle" font-size="15.5" fill="#6e655b" transform="rotate(-90 50 180)">GPU Utilisation</text>
 
         <!-- Direct region labels -->
         <text x="260" y="186" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">Agent Bids</text>
@@ -395,8 +385,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">Alignment</div>
-    <h2 class="slide-headline">An optimization agent succeeds if its speedup pays back its GPU bill.</h2>
+    <h2 class="slide-headline">How do you price an optimisation?</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 360" role="img" aria-label="Economic ROI chart with shaded Profitable Regime above zero and Net Loss Regime below zero, comparing a winning agent that crosses breakeven against an unprofitable agent">
@@ -453,8 +442,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The optimization loop</div>
-    <h2 class="slide-headline">From GPU bid to verified production win in one unified loop.</h2>
+    <h2 class="slide-headline">Self improving loops</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1140 320" role="img" aria-label="Five-stage autonomous inference optimization loop: pinned baseline, persistent RAM sandbox, standardised scoreboards, exact-config evals, and live rollout verification">
@@ -512,8 +500,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">Software delivery</div>
-    <h2 class="slide-headline">A 15% speedup stuck in PR review earns $0.</h2>
+    <h2 class="slide-headline">Infinite optimisations are useless if they are stuck in branches</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 340" role="img" aria-label="Git-style diagram showing many optimisation branches splitting off main and wandering into lost dead ends with question marks, unable to cross the gap to Production">
@@ -577,8 +564,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The bottleneck</div>
-    <h2 class="slide-headline">When AI writes the code, human diff review becomes the queue.</h2>
+    <h2 class="slide-headline">The human review bottleneck</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 260" role="img" aria-label="Software delivery pipeline showing human diff review as the bottleneck between AI implementation and release">
@@ -624,8 +610,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">Automated evidence</div>
-    <h2 class="slide-headline">Specialized reviewers by default. Humans for irreversible risk.</h2>
+    <h2 class="slide-headline">Move fast and break things</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 380" role="img" aria-label="Pull request routed through five specialist agent reviewers and a deterministic policy broker, splitting into autonomous staged rollout or human approval for four irreversible classes">
@@ -684,13 +669,12 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
         <text x="953" y="103" text-anchor="middle" font-size="19.5" font-weight="600" fill="#2c2825">Autonomous Release</text>
 
         <!-- Bottom branch: Human gate -->
-        <rect x="806" y="176" width="294" height="176" rx="10" fill="#fffaf1" stroke="#2c2825" stroke-width="1.8"/>
-        <text x="832" y="210" font-size="13" letter-spacing="1.4" fill="#2c2825">HUMAN GATE</text>
-        <g font-size="16" font-weight="600" fill="#2c2825">
-          <text x="832" y="244">Â· Data removal</text>
-          <text x="832" y="272">Â· Pricing &amp; billing</text>
-          <text x="832" y="300">Â· Live capacity</text>
-          <text x="832" y="328">Â· The rules</text>
+        <rect x="806" y="188" width="294" height="156" rx="10" fill="#fffaf1" stroke="#2c2825" stroke-width="1.8"/>
+        <text x="832" y="222" font-size="13" letter-spacing="1.4" fill="#2c2825">HUMAN GATE</text>
+        <g font-size="16.5" font-weight="600" fill="#2c2825">
+          <text x="832" y="258">Â· Data removal</text>
+          <text x="832" y="290">Â· Pricing &amp; billing</text>
+          <text x="832" y="322">Â· The rules</text>
         </g>
       </g>
     </svg>
@@ -706,8 +690,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The bitter lesson of environments</div>
-    <h2 class="slide-headline">Curation fades as models improve. Boundaries stay.</h2>
+    <h2 class="slide-headline">The bitter lesson of environments</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 360" role="img" aria-label="Area chart over model capability showing hand-curated scaffolding shrinking over time while permanent environment boundaries stay constant">
@@ -738,8 +721,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">Security caveat Â· Isolation</div>
-    <h2 class="slide-headline">Agents never get human credentials.</h2>
+    <h2 class="slide-headline">Isolating autonomous agents</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 360" role="img" aria-label="Two-sided enforcement architecture where narrow ephemeral agent personas pass through cluster admission and network policy, blocked from admin, SSH, serving secrets, and host namespaces">
@@ -814,8 +796,7 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
 
 <section class="slide">
   <div>
-    <div class="slide-eyebrow">The flywheel</div>
-    <h2 class="slide-headline">Get the environment right, and cheap tokens become fuel on the fire.</h2>
+    <h2 class="slide-headline">The compounding loop of inference optimisation</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 340" role="img" aria-label="Self-reinforcing inference economy flywheel: right environment enables agents to optimize and ship continuously, producing faster cheaper inference, which fuels more autonomous intelligence">
@@ -840,9 +821,6 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
         <!-- Left -->
         <rect x="40" y="135" width="300" height="72" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
         <text x="190" y="178" text-anchor="middle" font-size="20" font-weight="600" fill="#2c2825">Abundant Intelligence</text>
-
-        <!-- Center label -->
-        <text x="560" y="178" text-anchor="middle" font-size="18" font-style="italic" fill="#6e655b">Compounding loop</text>
       </g>
 
       <!-- Curved loop arrows -->
