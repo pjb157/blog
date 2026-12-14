@@ -394,45 +394,45 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up �
     <svg viewBox="0 0 1120 360" role="img" aria-label="Economic ROI chart with shaded Profitable Regime above zero and Net Loss Regime below zero, comparing a winning agent that crosses breakeven against an unprofitable agent">
       <g font-family="Lora, Georgia, serif">
         <!-- Regime background shading -->
-        <rect x="120" y="44" width="920" height="136" fill="#f1e7d3" opacity="0.72"/>
-        <rect x="120" y="180" width="920" height="120" fill="#2c2825" opacity="0.045"/>
+        <rect x="120" y="44" width="760" height="136" fill="#f1e7d3" opacity="0.72"/>
+        <rect x="120" y="180" width="760" height="120" fill="#2c2825" opacity="0.045"/>
 
         <!-- Shaded net profit wedge for winning agent -->
-        <path d="M592 180 L1020 68 L1020 180 Z" fill="#b87a18" opacity="0.22"/>
+        <path d="M520 180 L870 68 L870 180 Z" fill="#b87a18" opacity="0.22"/>
 
         <!-- Regime labels -->
         <text x="140" y="72" font-size="13" letter-spacing="1.5" font-weight="600" fill="#b87a18">PROFITABLE REGIME</text>
         <text x="140" y="286" font-size="13" letter-spacing="1.5" font-weight="600" fill="#8a7f70">NET LOSS REGIME</text>
 
         <!-- Phase divider (Shipped) -->
-        <line x1="420" y1="44" x2="420" y2="300" stroke="#c2b4a0" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <text x="420" y="34" text-anchor="middle" font-size="13" letter-spacing="1.2" fill="#6e655b">SHIPPED</text>
+        <line x1="380" y1="44" x2="380" y2="300" stroke="#c2b4a0" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="380" y="34" text-anchor="middle" font-size="13" letter-spacing="1.2" fill="#6e655b">SHIPPED</text>
 
         <!-- Zero breakeven line -->
-        <line x1="120" y1="180" x2="1040" y2="180" stroke="#2c2825" stroke-width="1.8"/>
+        <line x1="120" y1="180" x2="880" y2="180" stroke="#2c2825" stroke-width="1.8"/>
         <text x="106" y="185" text-anchor="end" font-size="15" font-weight="600" fill="#2c2825">$0</text>
 
         <!-- Axes -->
-        <line x1="120" y1="300" x2="1040" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
+        <line x1="120" y1="300" x2="880" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
         <line x1="120" y1="44" x2="120" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
-        <text x="580" y="342" text-anchor="middle" font-size="15.5" fill="#6e655b">Time →</text>
+        <text x="500" y="342" text-anchor="middle" font-size="15.5" fill="#6e655b">Time →</text>
         <text x="52" y="172" text-anchor="middle" font-size="15.5" fill="#6e655b" transform="rotate(-90 52 172)">Net Value ($)</text>
 
         <!-- Losing agent curve (faint) -->
-        <path d="M120 180 L420 276 L1020 246" fill="none" stroke="#8a7f70" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
-        <circle cx="420" cy="276" r="4.5" fill="#8a7f70"/>
-        <circle cx="1020" cy="246" r="5.5" fill="#8a7f70"/>
-        <text x="1008" y="230" text-anchor="end" font-size="16" font-weight="600" fill="#6e655b">Agent B · Net Loss</text>
+        <path d="M120 180 L380 276 L870 246" fill="none" stroke="#8a7f70" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+        <circle cx="380" cy="276" r="4.5" fill="#8a7f70"/>
+        <circle cx="870" cy="246" r="5.5" fill="#8a7f70"/>
+        <text x="894" y="252" text-anchor="start" font-size="16" font-weight="600" fill="#6e655b">Agent B · Net Loss</text>
 
         <!-- Profitable agent curve (accent) -->
-        <path d="M120 180 L420 225 L1020 68" fill="none" stroke="#b87a18" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="420" cy="225" r="5" fill="#b87a18"/>
-        <circle cx="592" cy="180" r="6.5" fill="#fffaf1" stroke="#b87a18" stroke-width="2.6"/>
-        <circle cx="1020" cy="68" r="6" fill="#b87a18"/>
+        <path d="M120 180 L380 225 L870 68" fill="none" stroke="#b87a18" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="380" cy="225" r="5" fill="#b87a18"/>
+        <circle cx="520" cy="180" r="6.5" fill="#fffaf1" stroke="#b87a18" stroke-width="2.6"/>
+        <circle cx="870" cy="68" r="6" fill="#b87a18"/>
 
-        <!-- Callouts -->
-        <text x="592" y="160" text-anchor="middle" font-size="14" font-weight="600" fill="#b87a18">Breakeven</text>
-        <text x="1008" y="114" text-anchor="end" font-size="17" font-weight="600" fill="#2c2825">Agent A · Pays Back</text>
+        <!-- Callouts (in open whitespace) -->
+        <text x="512" y="160" text-anchor="end" font-size="14" font-weight="600" fill="#b87a18">Breakeven</text>
+        <text x="894" y="74" text-anchor="start" font-size="17" font-weight="600" fill="#2c2825">Agent A · Pays Back</text>
       </g>
     </svg>
   </figure>
