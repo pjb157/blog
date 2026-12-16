@@ -498,62 +498,6 @@ description: How to use highly parallel long horizon agents to fuel recursive im
   </aside>
 </section>
 
-<section class="slide">
-  <div>
-    <h2 class="slide-headline">Self improving loops</h2>
-  </div>
-  <figure class="slide-figure">
-    <svg viewBox="0 0 1140 320" role="img" aria-label="Five-stage autonomous inference optimization loop: pinned baseline, persistent RAM sandbox, standardised scoreboards, exact-config evals, and live rollout verification">
-      <defs>
-        <marker id="s7-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
-        </marker>
-      </defs>
-      <g font-family="Lora, Georgia, serif" text-anchor="middle">
-        <rect x="10" y="70" width="196" height="128" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="108" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">01</text>
-        <text x="108" y="146" font-size="18" font-weight="600" fill="#2c2825">Pinned Baseline</text>
-
-        <rect x="240" y="70" width="196" height="128" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
-        <text x="338" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">02</text>
-        <text x="338" y="146" font-size="18" font-weight="600" fill="#2c2825">RAM Sandbox</text>
-
-        <rect x="470" y="70" width="196" height="128" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="568" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">03</text>
-        <text x="568" y="146" font-size="18" font-weight="600" fill="#2c2825">Scoreboards</text>
-
-        <rect x="700" y="70" width="196" height="128" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="798" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">04</text>
-        <text x="798" y="146" font-size="18" font-weight="600" fill="#2c2825">Exact Evals</text>
-
-        <rect x="930" y="70" width="196" height="128" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
-        <text x="1028" y="108" font-size="12.5" letter-spacing="1.4" fill="#b87a18">05</text>
-        <text x="1028" y="146" font-size="18" font-weight="600" fill="#2c2825">Promote Live</text>
-      </g>
-
-      <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s7-arrow)">
-        <line x1="206" y1="134" x2="234" y2="134"/>
-        <line x1="436" y1="134" x2="464" y2="134"/>
-        <line x1="666" y1="134" x2="694" y2="134"/>
-        <line x1="896" y1="134" x2="924" y2="134"/>
-      </g>
-
-      <path d="M1028 198 V264 H108 V204" stroke="#b87a18" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#s7-arrow)"/>
-    </svg>
-  </figure>
-  <aside class="slide-speaker-notes" data-time="2:00">
-    <p>Ground the theory in what an optimization agent actually does once it wins GPUs.</p>
-    <ul>
-      <li><strong>Anchor:</strong> Pin the exact live production image and config on the Pareto frontier so every claim is measured against reality.</li>
-      <li><strong>RAM Sandbox:</strong> Hold model weights in shared memory (<code>/dev/shm</code>) inside a persistent GPU sandbox. That turns a 10-minute cold start into a seconds-long inner loop for testing flags, kernels, and GPU profiler traces.</li>
-      <li><strong>Scoreboards:</strong> Benchmark on canonical E2E workloads plus isolated single-box prefill and decode halves, then qualify against real-traffic shapes — with strict baseline-drift checks so a noisy or throttled GPU box never creates a fake win.</li>
-      <li><strong>Exact Evals:</strong> Run correctness, tool-calling, and KL-divergence checks on the <em>exact</em> candidate config hash before opening a PR.</li>
-      <li><strong>Promote &amp; Verify:</strong> Ship the change, verify the speedup actually transfers to live production metrics, and promote it to the new baseline.</li>
-    </ul>
-    <p><strong>Transition:</strong> Now suppose your agent finds a verified 15% speedup. What happens next? It hits a completely different wall.</p>
-  </aside>
-</section>
-
 <!-- ==================== ACT III: AGENTIC SOFTWARE DELIVERY ==================== -->
 
 <section class="slide">
@@ -625,38 +569,67 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     <h2 class="slide-headline">The human review bottleneck</h2>
   </div>
   <figure class="slide-figure">
-    <svg viewBox="0 0 1120 260" role="img" aria-label="Software delivery pipeline showing human diff review as the bottleneck between AI implementation and release">
+    <svg viewBox="0 0 1120 340" role="img" aria-label="Flowchart from Idea fanning out into parallel AI Implementation tracks that slam into a single serial blocking Human Review stage before Delivery and Live Observation">
       <defs>
         <marker id="s9-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
         </marker>
       </defs>
       <g font-family="Lora, Georgia, serif" text-anchor="middle">
-        <rect x="20" y="54" width="180" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="110" y="102" font-size="18" font-weight="600" fill="#2c2825">Human Intent</text>
+        <!-- Idea -->
+        <rect x="16" y="114" width="126" height="80" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="79" y="160" font-size="18.5" font-weight="600" fill="#2c2825">Idea</text>
 
-        <rect x="245" y="54" width="200" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="345" y="102" font-size="18" font-weight="600" fill="#2c2825">AI Implementation</text>
+        <!-- Parallel AI Implementation group -->
+        <rect x="192" y="18" width="232" height="264" rx="12" fill="none" stroke="#b87a18" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="308" y="42" font-size="12.5" letter-spacing="1.5" font-weight="600" fill="#b87a18">AI · PARALLEL</text>
 
-        <!-- Bottleneck box -->
-        <rect x="490" y="42" width="240" height="108" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2.6"/>
-        <text x="610" y="103" font-size="20" font-weight="600" fill="#2c2825">Human Diff Review</text>
+        <g fill="#f1e7d3" stroke="#b87a18" stroke-width="1.5">
+          <rect x="212" y="56" width="192" height="58" rx="8"/>
+          <rect x="212" y="125" width="192" height="58" rx="8"/>
+          <rect x="212" y="194" width="192" height="58" rx="8"/>
+        </g>
+        <g fill="#2c2825" font-size="16.5" font-weight="600">
+          <text x="308" y="91">Implementation</text>
+          <text x="308" y="160">Implementation</text>
+          <text x="308" y="229">Implementation</text>
+        </g>
 
-        <rect x="775" y="54" width="145" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="847" y="102" font-size="18" font-weight="600" fill="#2c2825">Staged Release</text>
+        <!-- Fan-out Idea -> Parallel AI -->
+        <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s9-arrow)">
+          <path d="M142 154 C172 154, 174 85, 206 85"/>
+          <line x1="142" y1="154" x2="206" y2="154"/>
+          <path d="M142 154 C172 154, 174 223, 206 223"/>
+        </g>
 
-        <rect x="965" y="54" width="135" height="84" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="1032" y="102" font-size="18" font-weight="600" fill="#2c2825">Live Ops</text>
+        <!-- Funnel-in Parallel AI -> Serial Human Review -->
+        <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s9-arrow)">
+          <path d="M404 85 C450 85, 452 142, 492 142"/>
+          <line x1="404" y1="154" x2="492" y2="154"/>
+          <path d="M404 223 C450 223, 452 166, 492 166"/>
+        </g>
+
+        <!-- Serial & Blocking Human Review -->
+        <text x="594" y="98" font-size="12.5" letter-spacing="1.4" font-weight="600" fill="#2c2825">SERIAL · BLOCKING</text>
+        <rect x="498" y="114" width="192" height="80" rx="10" fill="#2c2825"/>
+        <text x="594" y="160" font-size="18.5" font-weight="600" fill="#faf7f2">Human Review</text>
+
+        <!-- Single slow serial arrow out -->
+        <line x1="690" y1="154" x2="736" y2="154" stroke="#b87a18" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#s9-arrow)"/>
+
+        <!-- Delivery -->
+        <rect x="742" y="114" width="136" height="80" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="810" y="160" font-size="18" font-weight="600" fill="#2c2825">Delivery</text>
+
+        <line x1="878" y1="154" x2="918" y2="154" stroke="#b87a18" stroke-width="1.8" marker-end="url(#s9-arrow)"/>
+
+        <!-- Live Observation -->
+        <rect x="924" y="114" width="180" height="80" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="1014" y="160" font-size="18" font-weight="600" fill="#2c2825">Live Observation</text>
+
+        <!-- Feedback loop back to Idea -->
+        <path d="M1014 194 V312 H79 V200" stroke="#b87a18" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#s9-arrow)"/>
       </g>
-
-      <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s9-arrow)">
-        <line x1="200" y1="96" x2="239" y2="96"/>
-        <line x1="445" y1="96" x2="484" y2="96"/>
-        <line x1="730" y1="96" x2="769" y2="96"/>
-        <line x1="920" y1="96" x2="959" y2="96"/>
-      </g>
-
-      <path d="M1032 138 V204 H110 V144" stroke="#b87a18" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#s9-arrow)"/>
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="1:45">
