@@ -13,9 +13,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
 <section class="slide slide-title">
   <h1 class="slide-headline">The Inference Economy</h1>
   <aside class="slide-speaker-notes" data-time="0:45">
-    <p>Open by framing Doubleword: high-throughput, cost-efficient AI inference at scale.</p>
-    <p>Attention in AI (pun intended) tends to centre on pushing frontier model intelligence higher to achieve more — with very little thought put into engineering the environment in which the AI operates to maximise its potential.</p>
-    <p>People love to brag about the "hill climbing" ability of frontier models, but rarely talk about how you construct the mountain range. As an inference provider, we like to talk about the benefits of unbounded tokens. Today I'm going to present how we at Doubleword think about putting abundant intelligence to work in the inference domain.</p>
+    <p>At Doubleword we specialise in high-throughput, cost-efficient AI at scale. I want to explain how we think about utilising our value proposition of highly parallel, long-horizon agents internally to improve our business.</p>
+    <p>Attention in AI generally centres on pushing frontier model intelligence to achieve more. Little mainstream focus is concerned with engineering environments in which AI operates to maximise its potential.</p>
+    <p>People love to brag about the "hill climbing" ability of LLMs, but rarely talk about how to construct the mountain range. I'm going to take you through how we think about using abundant intelligence in our specific domain of inference.</p>
   </aside>
 </section>
 
@@ -88,9 +88,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="0:45">
-    <p><strong>TL;DR flash:</strong> Here is the whole talk in one loop.</p>
-    <p>Start with a consistent measured baseline. Use it to run parallel optimisations safely against shared resources. Ship the verified wins into better inference — which frees up more GPUs and cheaper tokens, raising your baseline and fuelling even more parallel optimisations.</p>
-    <p>We'll unpack every piece of how we build this at Doubleword and land right back here at the end.</p>
+    <p>So I'm going to tell you how we think about building recursive improvement loops in our software development factory.</p>
+    <p>These all start the same way: defining success. Then we funnel ideas into a highly parallel implementer, which verifies improvements against the previous baseline, creating better inference and unlocking more resources that further fuel our ability to run improvements.</p>
+    <p>The ideal bottleneck for this system is the curation of good ideas.</p>
   </aside>
 </section>
 
@@ -146,9 +146,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="1:15">
-    <p>First, we need verifiable metrics inside inference that define success. Fortunately, unlike fuzzy product work, inference optimisation is deeply verifiable: TTFT, TPOT, throughput, unit cost, and eval accuracy all give a crisp ground truth.</p>
-    <p>The difficulty is operational. Hardware is scarce, and iteration loops are slow when every experiment waits on cold-starting model weights approaching hundreds of gigabytes.</p>
-    <p>The nastiest side of productionised inference is how performance degrades. Bugs rarely surface as clean HTTP errors — usually, they just show up as the model "getting a little stupider".</p>
+    <p>First we need to examine the problem we are trying to solve and define its success criteria. Fortunately, unlike fuzzy product work, inference is deeply verifiable: TTFT, TPOT, throughput, unit cost, and eval accuracy all give us crisp truths.</p>
+    <p>The difficulty is operational. Hardware is scarce, and iteration loops are slow due to cold-starting models that are hundreds of gigabytes.</p>
+    <p>Performance degradations can also be ambiguous: bugs rarely surface as clean HTTP errors — usually they show up as a model getting a little stupider.</p>
   </aside>
 </section>
 
@@ -243,10 +243,10 @@ description: How to use highly parallel long horizon agents to fuel recursive im
       </g>
     </svg>
   </figure>
-  <aside class="slide-speaker-notes" data-time="1:15">
-    <p>Human-led coordination can be modelled as a homogeneous firm: central planning, static quota allocations, and headcount that only changes on the order of months to years.</p>
-    <p>That collapses under AI iteration, which can parallelise 1,000× in seconds to minutes — with an appetite for compute and other resources that scales just as fast.</p>
-    <p>Because those resources are finite and contested, it helps to view the system through the lens of economics. There are two core problems to solve: resource allocation (GPUs, CPUs, tokens, human attention) and security. Our job is to design the rules of engagement for this inference economy.</p>
+  <aside class="slide-speaker-notes" data-time="1:30">
+    <p>These operational difficulties are exacerbated by our human-led coordination of AI. Traditionally, we have followed a homogeneous firm: central planning, static quotas, and headcount that only changes on the order of months to years. This has been a resounding success with human-led execution.</p>
+    <p>However, this bottlenecks AI iteration, which can change its headcount or quotas on the order of seconds to minutes. Running AI through a firm with centralisation and static human quotas constrains you to superhuman-level execution — but never any faster. We want to move faster than any human could feasibly achieve.</p>
+    <p>We can turn to the field of economics, which is built to solve highly dynamic problems like this. Rather than human-led planning, we need to set up an internal economy that provides rapid feedback and doesn't limit AI execution speed. We encode decisions and human intention into the objective rules of the economy, rather than bottlenecking execution speed to subjectively check alignment.</p>
   </aside>
 </section>
 
@@ -329,9 +329,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="1:15">
-    <p>Zoom in on what the inference economy actually looks like inside a real serving stack.</p>
-    <p>Two very different workloads are continuously vying for the exact same finite pool of GPUs, CPUs, tokens, and human attention: live production serving and autonomous research &amp; development.</p>
-    <p>And the ratio they need shifts constantly. At peak traffic, serving dominates. During normal load, they share the pool. Off-peak, R&amp;D agents absorb the slack. Static silos can never match those shifting ratios — you need a market that clears them continuously.</p>
+    <p>We have various demands on our finite pool of resources, all vying to bring our business value — I'm focusing on two clear examples: production serving demand, which uses compute to serve tokens and generate revenue, and research &amp; development, which takes the same compute to verify and discover better serving modalities.</p>
+    <p>The optimum ratio of these two streams at any given time will vary, so static allocations will never satisfy. To compare them at any given time, we need a single comparative metric that can also be assigned to our finite resources.</p>
+    <p>Production serving can be quantified trivially: we can look at demand and extract the revenue of serving a model. Pricing research can be a little trickier.</p>
   </aside>
 </section>
 
@@ -385,16 +385,16 @@ description: How to use highly parallel long horizon agents to fuel recursive im
       </g>
     </svg>
   </figure>
-  <aside class="slide-speaker-notes" data-time="1:30">
-    <p>Before we can put production serving and R&amp;D into the same market, they have to speak the exact same currency: dollars.</p>
-    <p>Serving is already priced in dollars per token. For optimisation work, you give an agent a concrete, forward-looking economic goal — improve TTFT and TPOT on a high-volume model enough to unlock $Z over a forward serving window.</p>
-    <p>Along the way, the agent pays real opportunity cost for every GPU-hour it burns. Success isn't clever CUDA or PR volume — it's net profit in the synthetic economy. Now that both serving and R&amp;D are expressed in the same metric, a single planner can arbitrate between them.</p>
+  <aside class="slide-speaker-notes" data-time="1:45">
+    <p>We need to price an optimisation. We can compute the value based off live serving revenue: if an optimisation improves TTFT or TPOT, you can compute the dollar rate it will recuperate. Then multiply this by your time appetite to see recuperation — are you happy to wait months for value, or do you prefer optimisations that recoup in days or hours? And discount by the probability of success: is this a speculative bet, or a benchmarked improvement that just needs live production verification?</p>
+    <p>Caveat: this is a simple example, and these pricing algorithms get quite sophisticated. There is also indirect value to price in — such as improving TTFT raising your position on third-party gateways, or building credibility that wins more customers.</p>
+    <p>But this costing process — however imperfect initially — brings success into a single common language: the language of the inference economy. Now that we have a single metric through which resource bids can be placed, we need an arbiter.</p>
   </aside>
 </section>
 
 <section class="slide">
   <div>
-    <h2 class="slide-headline">Decision making</h2>
+    <h2 class="slide-headline">The arbiter</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 380" role="img" aria-label="Deterministic Planner taking Demand and Pricing, Owned and Spot GPUs, Worker Performance, and SLOs and Research Bids to produce Serving Placement, Research Admission, and Live GPU Pricing">
@@ -453,9 +453,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="1:45">
-    <p>We need a unified decision maker: a planner. Crucially, this piece should be deterministic, not agentic — an LLM hallucinating over the replicas of your GPU cluster is not ideal.</p>
-    <p>You want a single pure optimisation function that reads live demand, billing rates, SLOs, current worker performance, and available capacity (owned sunk hardware, spot markets, and on-demand). It solves a linear program across every offered model, packing workers onto nodes to maximise revenue subject to SLO and hardware penalties.</p>
-    <p>Because every tick is deterministic and logged, you can audit those decisions and replay the decision log to empirically assess the next iteration of the planner before it ever touches production.</p>
+    <p>We need a unified planner that decides between bids and whether they are worth doing. It needs to be deterministic — an LLM hallucinating here has painful consequences. Generally, you want stochastic processes where mistakes are cheap: they cost only finite money, such as a thrown-away optimisation, not business reputation burn from a production outage.</p>
+    <p>Thanks to our pricing work, we can have a single pure optimisation function that balances demand against the cost of resources. It can also compare current performance to platform-level SLOs, solving a linear program that packs work onto resources subject to hardware costs and SLO penalties.</p>
+    <p>This deterministic tick can then be easily logged and used to empirically assess the next iterations of the planner.</p>
   </aside>
 </section>
 
@@ -498,10 +498,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
       </g>
     </svg>
   </figure>
-  <aside class="slide-speaker-notes" data-time="1:30">
-    <p>A static division of resources between R&amp;D and production traditionally leaves you with long stretches of idle GPUs — or starves production when customer demand spikes.</p>
-    <p>Funnelling both optimisation bids and live serving through the same planner gate eliminates that waste. Off-peak, agents absorb idle or spot capacity; when live traffic spikes above their bid, serving wins immediately and experiments wait behind the gate.</p>
-    <p>Pricing optimisation work through the exact same internal economy as production workloads turns resource contention into a clean, continuous market signal.</p>
+  <aside class="slide-speaker-notes" data-time="1:00">
+    <p>No longer bound to static allocation, we can maximally saturate our resources through our internal economy.</p>
+    <p>We can also make more sophisticated decisions, such as when to fetch more capacity.</p>
   </aside>
 </section>
 
@@ -565,9 +564,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="0:45">
-    <p>Speeding up experimentation and code generation only moves the bottleneck downstream to software delivery.</p>
-    <p>Agents can generate a stack of verified 10–20% optimisations overnight, only for them to pile up behind a narrow human PR review queue while production earns $0 from them.</p>
-    <p>At Doubleword, a huge share of our engineering focus has been solving this second half: how do you ship autonomous changes at AI speed without turning humans into rubber stamps or breaking production?</p>
+    <p>So far we have made a bold assumption: that optimisations, once proven, will land with zero friction into production.</p>
+    <p>An optimisation lost in a branch is worth nothing and undermines the whole economy.</p>
+    <p>So when you have research and development moving at AI speed, how can your delivery keep up?</p>
   </aside>
 </section>
 
@@ -673,10 +672,10 @@ description: How to use highly parallel long horizon agents to fuel recursive im
       </g>
     </svg>
   </figure>
-  <aside class="slide-speaker-notes" data-time="1:45">
-    <p>Traditional code review worked because a human author built deep mental context while writing the code, and a second human brought a fresh perspective.</p>
-    <p>When agents write the implementation, changes arrive faster than people can reconstruct intent and edge cases. Skimming diffs gives you the <em>illusion</em> of safety without real evidence. Faster code generation is not faster delivery — the only outcome that counts is a useful change safely reaching users.</p>
-    <p>So the goal isn't "train engineers to read PRs faster." The goal is designing a delivery system where automated evidence earns trust — moving human judgement earlier into objectives, constraints, and acceptance criteria.</p>
+  <aside class="slide-speaker-notes" data-time="1:15">
+    <p>Traditional code review worked because human implementation scaled with human review capability.</p>
+    <p>Now that we have facilitated an infinitely parallel development system, we have to rework our definition of safe review.</p>
+    <p>"Read by a human" can no longer be managed, so we have to create a system that ships as quickly as safely possible.</p>
   </aside>
 </section>
 
@@ -751,12 +750,11 @@ description: How to use highly parallel long horizon agents to fuel recursive im
       </g>
     </svg>
   </figure>
-  <aside class="slide-speaker-notes" data-time="2:00">
-    <p>Here is a concrete pattern any engineering team can adopt immediately.</p>
-    <p>First, don't ask one generic "AI reviewer" to LGTM a PR. Split review into dedicated specialist reviewers, each answering a single crisp question — correctness, security, architecture, infrastructure, production effect — and require them to <em>prove</em> findings with tests or config renders before blocking.</p>
-    <p>Second, enforce what agents are allowed to approve in a <strong>deterministic broker</strong> outside the prompt, while letting domain owners set hold or proxy review policies.</p>
-    <p>Third, draw a bright, non-negotiable line for <strong>human-only approval</strong>: irreversible data deletion, customer pricing and billing, or modifying the review and security rules themselves.</p>
-    <p>Notice the bitter lesson here: the specialist reviewer prompts and scaffolding are temporary curation that will thin out as models improve. What stays permanent are the hard boundaries — the deterministic broker, the verification gates, and the irreversible human gates.</p>
+  <aside class="slide-speaker-notes" data-time="1:45">
+    <p>The specific details of this system will depend on your risk appetite, but you want a clear policy for what changes are deemed safe and which need further assessment.</p>
+    <p>If you have a change that has been tested extensively under production-grade traffic, you should send it off to a trusted delivery system. A change to the main ZDR-handling architecture needs deeper thought.</p>
+    <p>You are looking for a function of risk appetite that scales with factors such as reversibility, potential blast radius, and the QA conducted on the proposal. Human approval should be a final resort, not a prerequisite. The better job you do at quantifying success, the better you can verify — and the faster you can ship here too.</p>
+    <p>This is the bitter lesson of software delivery: have processes that scale with AI, not human headcount.</p>
   </aside>
 </section>
 
@@ -764,7 +762,7 @@ description: How to use highly parallel long horizon agents to fuel recursive im
 
 <section class="slide">
   <div>
-    <h2 class="slide-headline">Isolating autonomous agents</h2>
+    <h2 class="slide-headline">Least trust</h2>
   </div>
   <figure class="slide-figure">
     <svg viewBox="0 0 1120 360" role="img" aria-label="Two-sided enforcement architecture where narrow ephemeral agent personas pass through cluster admission and network policy, blocked from admin, SSH, serving secrets, and host namespaces">
@@ -831,9 +829,10 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="1:30">
-    <p>Now the essential caveat: AI has made the world much less friendly, and none of this is safe if an autonomous agent — or a prompt injection — can pivot into production.</p>
-    <p>Never hand an autonomous agent a human token or broad cluster privileges. Give every agent a narrow, ephemeral identity (<code>observe</code>, <code>develop</code>, <code>data</code>, <code>respond</code> — deliberately no <code>admin</code>) with single-use credentials that die with the pod.</p>
-    <p>Enforce isolation in <strong>two independent layers</strong> (cluster admission + network policy) so a mistake in one layer cannot open the cluster. Lock down optimization sandboxes to read-only model weights, no host namespaces, strict caps on GPUs and max bid, and zero access to serving secrets.</p>
+    <p>AI has made the world a lot less friendly. A lot of these problems stem from people not having a clear AI use policy that avoids adding friction — friction means that under delivery pressure, people and agents take insecure shortcuts.</p>
+    <p>Instead, design a system that scales infinitely where the secure option is the easiest. Treat agents as completely isolated personas, not extensions of super-admins.</p>
+    <p>Define the objective access needed — idea generation, engine developer, production observer, incident responder — and enforce isolation through networks and permissions.</p>
+    <p>These things give you the solid baseline to move faster. Once you have clear personas, scaling becomes simple.</p>
   </aside>
 </section>
 
@@ -905,14 +904,9 @@ description: How to use highly parallel long horizon agents to fuel recursive im
       </g>
     </svg>
   </figure>
-  <aside class="slide-speaker-notes" data-time="1:30">
-    <p>Bring the whole talk full circle — how every piece maps onto our business:</p>
-    <ul>
-      <li><strong>Measure baseline:</strong> Identify verifiable business metrics as a consistent sample (at Doubleword: TTFT, TPOT, $/token, and eval/KL quality floors).</li>
-      <li><strong>Parallel optimisations:</strong> Let long-horizon agents bid in a common dollar currency for scarce GPUs via a deterministic planner, and iterate in parallel against that pinned baseline.</li>
-      <li><strong>Better inference:</strong> Ship verified wins through specialist agent reviewers, a deterministic policy broker, irreversible-only human gates, and isolated ephemeral identities — raising the production baseline.</li>
-      <li><strong>More resources &amp; tokens:</strong> Better inference frees up GPU capacity and drives down token cost, which feeds directly back into even more parallel optimisations.</li>
-    </ul>
-    <p>That is what we are building at Doubleword. Thank you — happy to take questions!</p>
+  <aside class="slide-speaker-notes" data-time="1:00">
+    <p>And this takes us full circle. Once you have tuned your environment, the tide of AI powers you exponentially forward — like a sailor adjusting his rudder to catch a passing breeze.</p>
+    <p>The job of the engineer is tuning the environment to better utilise abundant intelligence.</p>
+    <p>If you feel like you are struggling to find abundant intelligence, come and talk to us at Doubleword.</p>
   </aside>
 </section>
