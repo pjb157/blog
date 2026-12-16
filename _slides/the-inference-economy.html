@@ -21,6 +21,58 @@ description: How to use highly parallel long horizon agents to fuel recursive im
 
 <section class="slide">
   <div>
+    <h2 class="slide-headline">How to build a recursive improving loop</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 350" role="img" aria-label="Five-step recursive improving loop: 01 Quantify Success, 02 Map Resources, 03 Common Currency, 04 Deterministic Arbiter, 05 Ship Safely, looping back to 01 to raise the baseline">
+      <defs>
+        <marker id="s2tldr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif" text-anchor="middle">
+        <!-- Top row: 01 -> 02 -> 03 -->
+        <rect x="48" y="42" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="191" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">01</text>
+        <text x="191" y="109" font-size="20" font-weight="600" fill="#2c2825">Quantify Success</text>
+
+        <rect x="417" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <text x="560" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">02</text>
+        <text x="560" y="109" font-size="20" font-weight="600" fill="#2c2825">Map Resources</text>
+
+        <rect x="786" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <text x="929" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">03</text>
+        <text x="929" y="109" font-size="20" font-weight="600" fill="#2c2825">Common Currency</text>
+
+        <!-- Bottom row: 05 <- 04 -->
+        <rect x="232" y="216" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="375" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">05</text>
+        <text x="375" y="283" font-size="20" font-weight="600" fill="#2c2825">Ship Safely</text>
+
+        <rect x="602" y="216" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <text x="745" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">04</text>
+        <text x="745" y="283" font-size="20" font-weight="600" fill="#2c2825">Deterministic Arbiter</text>
+      </g>
+
+      <!-- Clockwise loop arrows -->
+      <g stroke="#b87a18" stroke-width="2.2" fill="none" marker-end="url(#s2tldr-arrow)">
+        <line x1="334" y1="90" x2="409" y2="90"/>
+        <line x1="703" y1="90" x2="778" y2="90"/>
+        <path d="M929 138 C929 218, 929 264, 896 264"/>
+        <line x1="602" y1="264" x2="526" y2="264"/>
+        <path d="M232 264 C191 264, 191 218, 191 146" stroke-dasharray="7 5"/>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="0:45">
+    <p><strong>TL;DR flash:</strong> Here is the entire talk in five steps — the blueprint for turning cheap tokens into a recursive improving loop.</p>
+    <p>Quantify success, map the scarce resources agents need, give them a common currency to bid in, put a deterministic arbiter in charge of clearing bids, and build a smooth, secure path to ship so every win raises your baseline and loops straight back to step 1.</p>
+    <p>I'll flash this now, walk through how every piece works in inference at Doubleword, and land right back here at the end.</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
     <h2 class="slide-headline">Inference is measurable</h2>
   </div>
   <figure class="slide-figure">
@@ -826,6 +878,63 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     <p>Bring the whole talk full circle.</p>
     <p>Without the right environment, abundant intelligence just creates unreviewed PRs, wasted GPU-hours, and security exposure.</p>
     <p><em>With</em> the right environment — a deterministic GPU economy, automated delivery evidence, and hard security boundaries — cheap tokens become fuel on the fire. Abundant intelligence continuously improves the very inference infrastructure that produces it.</p>
-    <p>That is what we are building at Doubleword. Thank you — happy to take questions!</p>
+  </aside>
+</section>
+
+<section class="slide">
+  <div>
+    <h2 class="slide-headline">How to build a recursive improving loop</h2>
+  </div>
+  <figure class="slide-figure">
+    <svg viewBox="0 0 1120 350" role="img" aria-label="Five-step recursive improving loop: 01 Quantify Success, 02 Map Resources, 03 Common Currency, 04 Deterministic Arbiter, 05 Ship Safely, looping back to 01 to raise the baseline">
+      <defs>
+        <marker id="s16sum-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
+        </marker>
+      </defs>
+      <g font-family="Lora, Georgia, serif" text-anchor="middle">
+        <!-- Top row: 01 -> 02 -> 03 -->
+        <rect x="48" y="42" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="191" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">01</text>
+        <text x="191" y="109" font-size="20" font-weight="600" fill="#2c2825">Quantify Success</text>
+
+        <rect x="417" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <text x="560" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">02</text>
+        <text x="560" y="109" font-size="20" font-weight="600" fill="#2c2825">Map Resources</text>
+
+        <rect x="786" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <text x="929" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">03</text>
+        <text x="929" y="109" font-size="20" font-weight="600" fill="#2c2825">Common Currency</text>
+
+        <!-- Bottom row: 05 <- 04 -->
+        <rect x="232" y="216" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <text x="375" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">05</text>
+        <text x="375" y="283" font-size="20" font-weight="600" fill="#2c2825">Ship Safely</text>
+
+        <rect x="602" y="216" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <text x="745" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">04</text>
+        <text x="745" y="283" font-size="20" font-weight="600" fill="#2c2825">Deterministic Arbiter</text>
+      </g>
+
+      <!-- Clockwise loop arrows -->
+      <g stroke="#b87a18" stroke-width="2.2" fill="none" marker-end="url(#s16sum-arrow)">
+        <line x1="334" y1="90" x2="409" y2="90"/>
+        <line x1="703" y1="90" x2="778" y2="90"/>
+        <path d="M929 138 C929 218, 929 264, 896 264"/>
+        <line x1="602" y1="264" x2="526" y2="264"/>
+        <path d="M232 264 C191 264, 191 218, 191 146" stroke-dasharray="7 5"/>
+      </g>
+    </svg>
+  </figure>
+  <aside class="slide-speaker-notes" data-time="1:30">
+    <p>Land back on the five-step blueprint — now with every piece grounded in our business:</p>
+    <ul>
+      <li><strong>01 · Quantify success:</strong> Identify verifiable business metrics for agents to improve. At Doubleword: TTFT, TPOT, $/token, and eval/KL quality floors.</li>
+      <li><strong>02 · Map resources:</strong> Identify the finite resources agents need. At Doubleword: owned &amp; spot GPUs, CPUs, tokens, and human attention.</li>
+      <li><strong>03 · Common currency:</strong> Give production and R&amp;D one shared language to bid in. At Doubleword: dollars per GPU-hour, comparing live serving revenue directly against forward-looking optimisation ROI.</li>
+      <li><strong>04 · Deterministic arbiter:</strong> Build a deterministic planner to decide both between competing bids and whether a bid is worth executing at all. At Doubleword: our linear-program planner with a replayable decision log.</li>
+      <li><strong>05 · Ship safely &amp; loop:</strong> Build a smooth, secure delivery path that raises your baseline metrics and feeds back into step 1. At Doubleword: specialist agent reviewers, a deterministic policy broker, human gates only for irreversible risk, and isolated ephemeral agent identities.</li>
+    </ul>
+    <p>Thank you — happy to take questions!</p>
   </aside>
 </section>
