@@ -748,37 +748,8 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     <p>Here is a concrete pattern any engineering team can adopt immediately.</p>
     <p>First, don't ask one generic "AI reviewer" to LGTM a PR. Split review into dedicated specialist reviewers, each answering a single crisp question — correctness, security, architecture, infrastructure, production effect — and require them to <em>prove</em> findings with tests or config renders before blocking.</p>
     <p>Second, enforce what agents are allowed to approve in a <strong>deterministic broker</strong> outside the prompt, while letting domain owners set hold or proxy review policies.</p>
-    <p>Third, draw a bright, non-negotiable line for <strong>human-only approval</strong>: irreversible data deletion, customer billing, tearing down live serving capacity, or modifying the review and security rules themselves.</p>
-    <p>Notice: removing routine sign-off does not remove accountability. Humans remain accountable for the objectives, the invariants, and the delivery system.</p>
-  </aside>
-</section>
-
-<section class="slide">
-  <div>
-    <h2 class="slide-headline">The bitter lesson of environments</h2>
-  </div>
-  <figure class="slide-figure">
-    <svg viewBox="0 0 1120 360" role="img" aria-label="Area chart over model capability showing hand-curated scaffolding shrinking over time while permanent environment boundaries stay constant">
-      <g font-family="Lora, Georgia, serif">
-        <!-- Axes -->
-        <line x1="110" y1="300" x2="1050" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
-        <line x1="110" y1="36" x2="110" y2="300" stroke="#c2b4a0" stroke-width="1.8"/>
-        <text x="580" y="344" text-anchor="middle" font-size="15.5" fill="#6e655b">Model Capability →</text>
-        <text x="48" y="170" text-anchor="middle" font-size="15" fill="#6e655b" transform="rotate(-90 48 170)">System Effort</text>
-
-        <!-- Permanent bottom layer -->
-        <rect x="112" y="186" width="934" height="113" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.6"/>
-        <text x="579" y="250" text-anchor="middle" font-size="22" font-weight="600" fill="#2c2825">Environment Physics</text>
-
-        <!-- Tapering top layer: Curation -->
-        <path d="M112 52 C360 54, 620 120, 1046 172 L1046 186 L112 186 Z" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
-        <text x="160" y="128" font-size="22" font-weight="600" fill="#6e655b">Curation &amp; Scaffolding</text>
-      </g>
-    </svg>
-  </figure>
-  <aside class="slide-speaker-notes" data-time="1:30">
-    <p>Today, our agent environments are heavily curated — explicit skills, structured harnesses, tight step-by-step loops.</p>
-    <p>As frontier models improve, most of that scaffolding will fall away. Don't over-invest in micromanaging <em>how</em> agents think; invest in the physics of the environment they operate inside — the market prices, the verification gates, and the hard security boundaries.</p>
+    <p>Third, draw a bright, non-negotiable line for <strong>human-only approval</strong>: irreversible data deletion, customer pricing and billing, or modifying the review and security rules themselves.</p>
+    <p>Notice the bitter lesson here: the specialist reviewer prompts and scaffolding are temporary curation that will thin out as models improve. What stays permanent are the hard boundaries — the deterministic broker, the verification gates, and the irreversible human gates.</p>
   </aside>
 </section>
 
