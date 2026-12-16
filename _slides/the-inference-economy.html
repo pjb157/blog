@@ -5,7 +5,7 @@ brand: "Doubleword"
 footer_logo: /assets/images/slides/doubleword.svg
 footer_right: "Peter Bhabra"
 date: 2026-12-11
-description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â€” how we build environments where autonomous agents optimize and ship production inference.
+description: How to use highly parallel long horizon agents to fuel recursive improving loops
 ---
 
 <!-- ==================== ACT I: THE SETUP ==================== -->
@@ -39,7 +39,6 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
         <circle cx="282" cy="230" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
         <circle cx="386" cy="256" r="6" fill="#fffaf1" stroke="#b87a18" stroke-width="2.4"/>
         <circle cx="236" cy="208" r="8" fill="#b87a18" stroke="#fffaf1" stroke-width="2.4"/>
-        <text x="254" y="192" font-size="15" font-weight="600" fill="#b87a18">Pareto Frontier</text>
 
         <!-- Vertical divider -->
         <line x1="560" y1="32" x2="560" y2="316" stroke="#e5ddd3" stroke-width="1.5"/>
@@ -183,30 +182,26 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
     <h2 class="slide-headline">What is the currency of our economy?</h2>
   </div>
   <figure class="slide-figure">
-    <svg viewBox="0 0 1120 380" role="img" aria-label="Production serving, research and development, and QA testing competing for the same shared pool of GPUs, CPUs, tokens, and human attention with shifting ratios across peak traffic, off-peak, and release windows">
+    <svg viewBox="0 0 1120 380" role="img" aria-label="Production serving and research and development competing for the same shared pool of GPUs, CPUs, tokens, and human attention with shifting ratios across peak traffic, balanced load, and off-peak windows">
       <defs>
         <marker id="s3b-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
         </marker>
       </defs>
       <g font-family="Lora, Georgia, serif">
-        <!-- Left: 3 Competing Workloads -->
+        <!-- Left: 2 Competing Workloads -->
         <text x="148" y="26" text-anchor="middle" font-size="13" letter-spacing="1.4" fill="#b87a18">COMPETING DEMAND</text>
 
-        <rect x="20" y="48" width="256" height="84" rx="10" fill="#2c2825"/>
-        <text x="148" y="96" text-anchor="middle" font-size="18.5" font-weight="600" fill="#faf7f2">Production Serving</text>
+        <rect x="20" y="84" width="256" height="96" rx="10" fill="#2c2825"/>
+        <text x="148" y="139" text-anchor="middle" font-size="19" font-weight="600" fill="#faf7f2">Production Serving</text>
 
-        <rect x="20" y="152" width="256" height="84" rx="10" fill="#b87a18"/>
-        <text x="148" y="200" text-anchor="middle" font-size="18.5" font-weight="600" fill="#faf7f2">Research &amp; Dev</text>
-
-        <rect x="20" y="256" width="256" height="84" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.8"/>
-        <text x="148" y="304" text-anchor="middle" font-size="18.5" font-weight="600" fill="#2c2825">QA &amp; Verification</text>
+        <rect x="20" y="212" width="256" height="96" rx="10" fill="#b87a18"/>
+        <text x="148" y="267" text-anchor="middle" font-size="19" font-weight="600" fill="#faf7f2">Research &amp; Dev</text>
 
         <!-- Arrows into shared pool -->
         <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s3b-arrow)">
-          <path d="M276 90 C320 90, 320 156, 356 156"/>
-          <line x1="276" y1="194" x2="356" y2="194"/>
-          <path d="M276 298 C320 298, 320 232, 356 232"/>
+          <path d="M276 132 C320 132, 320 172, 356 172"/>
+          <path d="M276 260 C320 260, 320 216, 356 216"/>
         </g>
 
         <!-- Center: Shared Finite Pool -->
@@ -233,40 +228,35 @@ description: Pricing GPUs, shipping code at AI speed, and keeping the walls up â
         <rect x="648" y="48" width="452" height="292" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
 
         <!-- Legend -->
-        <g font-size="12.5" fill="#2c2825">
-          <rect x="680" y="68" width="12" height="12" rx="2" fill="#2c2825"/>
-          <text x="698" y="79">Serving</text>
-          <rect x="782" y="68" width="12" height="12" rx="2" fill="#b87a18"/>
-          <text x="800" y="79">R&amp;D</text>
-          <rect x="866" y="68" width="12" height="12" rx="2" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
-          <text x="884" y="79">QA / Evals</text>
+        <g font-size="13" fill="#2c2825">
+          <rect x="678" y="68" width="12" height="12" rx="2" fill="#2c2825"/>
+          <text x="696" y="79">Production Serving</text>
+          <rect x="850" y="68" width="12" height="12" rx="2" fill="#b87a18"/>
+          <text x="868" y="79">Research &amp; Dev</text>
         </g>
 
         <!-- 3 stacked bars (width = 392, x = 678..1070) -->
-        <!-- Peak Traffic: 80% Serving, 10% R&D, 10% QA -->
+        <!-- Peak Traffic: 85% Serving, 15% R&D -->
         <text x="678" y="118" font-size="14" font-weight="600" fill="#2c2825">Peak traffic</text>
-        <rect x="678" y="128" width="314" height="36" rx="4" fill="#2c2825"/>
-        <rect x="996" y="128" width="35" height="36" rx="4" fill="#b87a18"/>
-        <rect x="1035" y="128" width="35" height="36" rx="4" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
+        <rect x="678" y="128" width="330" height="36" rx="4" fill="#2c2825"/>
+        <rect x="1012" y="128" width="58" height="36" rx="4" fill="#b87a18"/>
 
-        <!-- Off-Peak Night: 25% Serving, 55% R&D, 20% QA -->
-        <text x="678" y="196" font-size="14" font-weight="600" fill="#2c2825">Off-peak window</text>
-        <rect x="678" y="206" width="98" height="36" rx="4" fill="#2c2825"/>
-        <rect x="780" y="206" width="212" height="36" rx="4" fill="#b87a18"/>
-        <rect x="996" y="206" width="74" height="36" rx="4" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
+        <!-- Normal daytime: 60% Serving, 40% R&D -->
+        <text x="678" y="196" font-size="14" font-weight="600" fill="#2c2825">Normal load</text>
+        <rect x="678" y="206" width="232" height="36" rx="4" fill="#2c2825"/>
+        <rect x="914" y="206" width="156" height="36" rx="4" fill="#b87a18"/>
 
-        <!-- Release / Qualification: 50% Serving, 15% R&D, 35% QA -->
-        <text x="678" y="274" font-size="14" font-weight="600" fill="#2c2825">Release &amp; qualification</text>
-        <rect x="678" y="284" width="196" height="36" rx="4" fill="#2c2825"/>
-        <rect x="878" y="284" width="56" height="36" rx="4" fill="#b87a18"/>
-        <rect x="938" y="284" width="132" height="36" rx="4" fill="#f1e7d3" stroke="#b87a18" stroke-width="1.2"/>
+        <!-- Off-Peak Night: 25% Serving, 75% R&D -->
+        <text x="678" y="274" font-size="14" font-weight="600" fill="#2c2825">Off-peak window</text>
+        <rect x="678" y="284" width="98" height="36" rx="4" fill="#2c2825"/>
+        <rect x="780" y="284" width="290" height="36" rx="4" fill="#b87a18"/>
       </g>
     </svg>
   </figure>
   <aside class="slide-speaker-notes" data-time="1:15">
     <p>Zoom in on what the inference economy actually looks like inside a real serving stack.</p>
-    <p>Three very different workloads are continuously vying for the exact same finite pool of GPUs, CPUs, tokens, and human attention: live production serving, autonomous research and optimisation, and QA/verification.</p>
-    <p>And the ratio they need shifts constantly. At peak traffic, serving dominates. Off-peak, R&amp;D agents should absorb the slack. Ahead of a release, QA and eval qualification spike. Static silos can never match those shifting ratios â€” you need a market that clears them continuously.</p>
+    <p>Two very different workloads are continuously vying for the exact same finite pool of GPUs, CPUs, tokens, and human attention: live production serving and autonomous research &amp; development.</p>
+    <p>And the ratio they need shifts constantly. At peak traffic, serving dominates. During normal load, they share the pool. Off-peak, R&amp;D agents absorb the slack. Static silos can never match those shifting ratios â€” you need a market that clears them continuously.</p>
   </aside>
 </section>
 
