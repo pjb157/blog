@@ -569,7 +569,7 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     <h2 class="slide-headline">The human review bottleneck</h2>
   </div>
   <figure class="slide-figure">
-    <svg viewBox="0 0 1120 340" role="img" aria-label="Flowchart from Idea fanning out into parallel AI Implementation tracks that slam into a single serial blocking Human Review stage before Delivery and Live Observation">
+    <svg viewBox="0 0 1120 340" role="img" aria-label="Flowchart from Idea fanning out into an autoscaling stack of parallel AI Implementation boxes that converge into a single Human Review bottleneck before Delivery and Live Observation">
       <defs>
         <marker id="s9-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
@@ -577,58 +577,77 @@ description: How to use highly parallel long horizon agents to fuel recursive im
       </defs>
       <g font-family="Lora, Georgia, serif" text-anchor="middle">
         <!-- Idea -->
-        <rect x="16" y="114" width="126" height="80" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="79" y="160" font-size="18.5" font-weight="600" fill="#2c2825">Idea</text>
+        <rect x="16" y="116" width="124" height="76" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="78" y="160" font-size="18.5" font-weight="600" fill="#2c2825">Idea</text>
 
-        <!-- Parallel AI Implementation group -->
-        <rect x="192" y="18" width="232" height="264" rx="12" fill="none" stroke="#b87a18" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text x="308" y="42" font-size="12.5" letter-spacing="1.5" font-weight="600" fill="#b87a18">AI · PARALLEL</text>
+        <!-- Autoscaling ghost dotted boxes (top & bottom fade) -->
+        <rect x="206" y="12" width="212" height="36" rx="7" fill="#f1e7d3" fill-opacity="0.32" stroke="#b87a18" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <rect x="206" y="260" width="212" height="36" rx="7" fill="#f1e7d3" fill-opacity="0.32" stroke="#b87a18" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="5 4"/>
 
-        <g fill="#f1e7d3" stroke="#b87a18" stroke-width="1.5">
-          <rect x="212" y="56" width="192" height="58" rx="8"/>
-          <rect x="212" y="125" width="192" height="58" rx="8"/>
-          <rect x="212" y="194" width="192" height="58" rx="8"/>
+        <!-- 3 Active Parallel Implementation boxes with AI sparkle symbol -->
+        <g fill="#f1e7d3" stroke="#b87a18" stroke-width="1.6">
+          <rect x="206" y="58" width="212" height="54" rx="8"/>
+          <rect x="206" y="127" width="212" height="54" rx="8"/>
+          <rect x="206" y="196" width="212" height="54" rx="8"/>
+        </g>
+        <!-- Crisp AI 4-point sparkle icons -->
+        <g fill="#b87a18">
+          <path d="M232 74 L235 82 L243 85 L235 88 L232 96 L229 88 L221 85 L229 82 Z"/>
+          <path d="M232 143 L235 151 L243 154 L235 157 L232 165 L229 157 L221 154 L229 151 Z"/>
+          <path d="M232 212 L235 220 L243 223 L235 226 L232 234 L229 226 L221 223 L229 220 Z"/>
         </g>
         <g fill="#2c2825" font-size="16.5" font-weight="600">
-          <text x="308" y="91">Implementation</text>
-          <text x="308" y="160">Implementation</text>
-          <text x="308" y="229">Implementation</text>
+          <text x="326" y="91">Implementation</text>
+          <text x="326" y="160">Implementation</text>
+          <text x="326" y="229">Implementation</text>
         </g>
 
-        <!-- Fan-out Idea -> Parallel AI -->
+        <!-- Fan-out Idea -> Parallel Implementation -->
         <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s9-arrow)">
-          <path d="M142 154 C172 154, 174 85, 206 85"/>
-          <line x1="142" y1="154" x2="206" y2="154"/>
-          <path d="M142 154 C172 154, 174 223, 206 223"/>
+          <path d="M140 154 C170 154, 172 85, 200 85"/>
+          <line x1="140" y1="154" x2="200" y2="154"/>
+          <path d="M140 154 C170 154, 172 223, 200 223"/>
+        </g>
+        <!-- Faint autoscaling fan-out lines to ghost boxes -->
+        <g stroke="#b87a18" stroke-opacity="0.4" stroke-width="1.3" stroke-dasharray="4 4" fill="none">
+          <path d="M140 154 C168 154, 172 30, 204 30"/>
+          <path d="M140 154 C168 154, 172 278, 204 278"/>
         </g>
 
-        <!-- Funnel-in Parallel AI -> Serial Human Review -->
+        <!-- Funnel-in Parallel Implementation -> Single Human Review -->
         <g stroke="#b87a18" stroke-width="1.8" fill="none" marker-end="url(#s9-arrow)">
-          <path d="M404 85 C450 85, 452 142, 492 142"/>
-          <line x1="404" y1="154" x2="492" y2="154"/>
-          <path d="M404 223 C450 223, 452 166, 492 166"/>
+          <path d="M418 85 C458 85, 460 142, 492 142"/>
+          <line x1="418" y1="154" x2="492" y2="154"/>
+          <path d="M418 223 C458 223, 460 166, 492 166"/>
+        </g>
+        <g stroke="#b87a18" stroke-opacity="0.4" stroke-width="1.3" stroke-dasharray="4 4" fill="none">
+          <path d="M418 30 C458 30, 462 132, 494 132"/>
+          <path d="M418 278 C458 278, 462 176, 494 176"/>
         </g>
 
-        <!-- Serial & Blocking Human Review -->
-        <text x="594" y="98" font-size="12.5" letter-spacing="1.4" font-weight="600" fill="#2c2825">SERIAL · BLOCKING</text>
-        <rect x="498" y="114" width="192" height="80" rx="10" fill="#2c2825"/>
-        <text x="594" y="160" font-size="18.5" font-weight="600" fill="#faf7f2">Human Review</text>
+        <!-- Single Human Review with person icon -->
+        <rect x="498" y="114" width="204" height="80" rx="10" fill="#2c2825"/>
+        <g fill="none" stroke="#e8cfa0" stroke-width="2" stroke-linecap="round">
+          <circle cx="526" cy="145" r="6"/>
+          <path d="M515 166 C515 158, 537 158, 537 166"/>
+        </g>
+        <text x="614" y="160" font-size="17.5" font-weight="600" fill="#faf7f2">Human Review</text>
 
         <!-- Single slow serial arrow out -->
-        <line x1="690" y1="154" x2="736" y2="154" stroke="#b87a18" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#s9-arrow)"/>
+        <line x1="702" y1="154" x2="742" y2="154" stroke="#b87a18" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#s9-arrow)"/>
 
         <!-- Delivery -->
-        <rect x="742" y="114" width="136" height="80" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
-        <text x="810" y="160" font-size="18" font-weight="600" fill="#2c2825">Delivery</text>
+        <rect x="748" y="116" width="132" height="76" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <text x="814" y="160" font-size="18" font-weight="600" fill="#2c2825">Delivery</text>
 
-        <line x1="878" y1="154" x2="918" y2="154" stroke="#b87a18" stroke-width="1.8" marker-end="url(#s9-arrow)"/>
+        <line x1="880" y1="154" x2="918" y2="154" stroke="#b87a18" stroke-width="1.8" marker-end="url(#s9-arrow)"/>
 
         <!-- Live Observation -->
-        <rect x="924" y="114" width="180" height="80" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
+        <rect x="924" y="116" width="180" height="76" rx="8" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.5"/>
         <text x="1014" y="160" font-size="18" font-weight="600" fill="#2c2825">Live Observation</text>
 
         <!-- Feedback loop back to Idea -->
-        <path d="M1014 194 V312 H79 V200" stroke="#b87a18" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#s9-arrow)"/>
+        <path d="M1014 192 V320 H78 V198" stroke="#b87a18" stroke-width="1.6" stroke-dasharray="6 4" fill="none" marker-end="url(#s9-arrow)"/>
       </g>
     </svg>
   </figure>
