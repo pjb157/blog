@@ -24,43 +24,65 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     <h2 class="slide-headline">How to build a recursive improving loop</h2>
   </div>
   <figure class="slide-figure">
-    <svg viewBox="0 0 1120 350" role="img" aria-label="Five-step recursive improving loop: 01 Quantify Success, 02 Map Resources, 03 Common Currency, 04 Deterministic Arbiter, 05 Ship Safely, looping back to 01 to raise the baseline">
+    <svg viewBox="0 0 1120 360" role="img" aria-label="Five-step recursive improving loop with icons: Measure success, Scarce resources, Price every bid, Deterministic planner, and Ship safely, looping back to Measure success">
       <defs>
         <marker id="s2tldr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
         </marker>
       </defs>
       <g font-family="Lora, Georgia, serif" text-anchor="middle">
-        <!-- Top row: 01 -> 02 -> 03 -->
-        <rect x="48" y="42" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
-        <text x="191" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">01</text>
-        <text x="191" y="109" font-size="20" font-weight="600" fill="#2c2825">Quantify Success</text>
+        <!-- Top row -->
+        <!-- Measure success (rising chart icon) -->
+        <rect x="48" y="30" width="286" height="118" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M171 84 H211"/>
+          <path d="M171 50 V84"/>
+          <path d="M177 76 L187 67 L195 71 L208 55"/>
+          <path d="M201 55 H208 V62"/>
+        </g>
+        <text x="191" y="124" font-size="19.5" font-weight="600" fill="#2c2825">Measure success</text>
 
-        <rect x="417" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
-        <text x="560" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">02</text>
-        <text x="560" y="109" font-size="20" font-weight="600" fill="#2c2825">Map Resources</text>
+        <!-- Scarce resources (GPU chip icon) -->
+        <rect x="417" y="30" width="286" height="118" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="546" y="54" width="28" height="28" rx="4"/>
+          <rect x="553" y="61" width="14" height="14" rx="2" fill="#f1e7d3"/>
+          <path d="M553 47 V54 M567 47 V54 M553 82 V89 M567 82 V89 M539 61 H546 M539 75 H546 M574 61 H581 M574 75 H581"/>
+        </g>
+        <text x="560" y="124" font-size="19.5" font-weight="600" fill="#2c2825">Scarce resources</text>
 
-        <rect x="786" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
-        <text x="929" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">03</text>
-        <text x="929" y="109" font-size="20" font-weight="600" fill="#2c2825">Common Currency</text>
+        <!-- Price every bid (currency / coin icon) -->
+        <rect x="786" y="30" width="286" height="118" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <circle cx="929" cy="68" r="19" fill="#f1e7d3" stroke="#b87a18" stroke-width="2.2"/>
+        <text x="929" y="75" font-size="21" font-weight="600" fill="#b87a18">$</text>
+        <text x="929" y="124" font-size="19.5" font-weight="600" fill="#2c2825">Price every bid</text>
 
-        <!-- Bottom row: 05 <- 04 -->
-        <rect x="232" y="216" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
-        <text x="375" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">05</text>
-        <text x="375" y="283" font-size="20" font-weight="600" fill="#2c2825">Ship Safely</text>
+        <!-- Bottom row -->
+        <!-- Ship safely (shield + check icon) -->
+        <rect x="232" y="214" width="286" height="118" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M375 232 L393 239 V252 C393 263, 385 270, 375 274 C365 270, 357 263, 357 252 V239 Z" fill="#fffaf1"/>
+          <path d="M367 253 L373 259 L384 247"/>
+        </g>
+        <text x="375" y="308" font-size="19.5" font-weight="600" fill="#2c2825">Ship safely</text>
 
-        <rect x="602" y="216" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
-        <text x="745" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">04</text>
-        <text x="745" y="283" font-size="20" font-weight="600" fill="#2c2825">Deterministic Arbiter</text>
+        <!-- Deterministic planner (balance scale icon) -->
+        <rect x="602" y="214" width="286" height="118" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M745 234 V272 M733 272 H757 M725 244 H765"/>
+          <path d="M725 244 L719 258 H731 Z" fill="#f1e7d3"/>
+          <path d="M765 244 L759 258 H771 Z" fill="#f1e7d3"/>
+        </g>
+        <text x="745" y="308" font-size="19.5" font-weight="600" fill="#2c2825">Deterministic planner</text>
       </g>
 
       <!-- Clockwise loop arrows -->
       <g stroke="#b87a18" stroke-width="2.2" fill="none" marker-end="url(#s2tldr-arrow)">
-        <line x1="334" y1="90" x2="409" y2="90"/>
-        <line x1="703" y1="90" x2="778" y2="90"/>
-        <path d="M929 138 C929 218, 929 264, 896 264"/>
-        <line x1="602" y1="264" x2="526" y2="264"/>
-        <path d="M232 264 C191 264, 191 218, 191 146" stroke-dasharray="7 5"/>
+        <line x1="334" y1="89" x2="409" y2="89"/>
+        <line x1="703" y1="89" x2="778" y2="89"/>
+        <path d="M929 148 C929 224, 929 273, 896 273"/>
+        <line x1="602" y1="273" x2="526" y2="273"/>
+        <path d="M232 273 C191 273, 191 224, 191 156" stroke-dasharray="7 5"/>
       </g>
     </svg>
   </figure>
@@ -886,43 +908,65 @@ description: How to use highly parallel long horizon agents to fuel recursive im
     <h2 class="slide-headline">How to build a recursive improving loop</h2>
   </div>
   <figure class="slide-figure">
-    <svg viewBox="0 0 1120 350" role="img" aria-label="Five-step recursive improving loop: 01 Quantify Success, 02 Map Resources, 03 Common Currency, 04 Deterministic Arbiter, 05 Ship Safely, looping back to 01 to raise the baseline">
+    <svg viewBox="0 0 1120 360" role="img" aria-label="Five-step recursive improving loop with icons: Measure success, Scarce resources, Price every bid, Deterministic planner, and Ship safely, looping back to Measure success">
       <defs>
         <marker id="s16sum-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill="#b87a18"/>
         </marker>
       </defs>
       <g font-family="Lora, Georgia, serif" text-anchor="middle">
-        <!-- Top row: 01 -> 02 -> 03 -->
-        <rect x="48" y="42" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
-        <text x="191" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">01</text>
-        <text x="191" y="109" font-size="20" font-weight="600" fill="#2c2825">Quantify Success</text>
+        <!-- Top row -->
+        <!-- Measure success (rising chart icon) -->
+        <rect x="48" y="30" width="286" height="118" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M171 84 H211"/>
+          <path d="M171 50 V84"/>
+          <path d="M177 76 L187 67 L195 71 L208 55"/>
+          <path d="M201 55 H208 V62"/>
+        </g>
+        <text x="191" y="124" font-size="19.5" font-weight="600" fill="#2c2825">Measure success</text>
 
-        <rect x="417" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
-        <text x="560" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">02</text>
-        <text x="560" y="109" font-size="20" font-weight="600" fill="#2c2825">Map Resources</text>
+        <!-- Scarce resources (GPU chip icon) -->
+        <rect x="417" y="30" width="286" height="118" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="546" y="54" width="28" height="28" rx="4"/>
+          <rect x="553" y="61" width="14" height="14" rx="2" fill="#f1e7d3"/>
+          <path d="M553 47 V54 M567 47 V54 M553 82 V89 M567 82 V89 M539 61 H546 M539 75 H546 M574 61 H581 M574 75 H581"/>
+        </g>
+        <text x="560" y="124" font-size="19.5" font-weight="600" fill="#2c2825">Scarce resources</text>
 
-        <rect x="786" y="42" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
-        <text x="929" y="74" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">03</text>
-        <text x="929" y="109" font-size="20" font-weight="600" fill="#2c2825">Common Currency</text>
+        <!-- Price every bid (currency / coin icon) -->
+        <rect x="786" y="30" width="286" height="118" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <circle cx="929" cy="68" r="19" fill="#f1e7d3" stroke="#b87a18" stroke-width="2.2"/>
+        <text x="929" y="75" font-size="21" font-weight="600" fill="#b87a18">$</text>
+        <text x="929" y="124" font-size="19.5" font-weight="600" fill="#2c2825">Price every bid</text>
 
-        <!-- Bottom row: 05 <- 04 -->
-        <rect x="232" y="216" width="286" height="96" rx="10" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
-        <text x="375" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">05</text>
-        <text x="375" y="283" font-size="20" font-weight="600" fill="#2c2825">Ship Safely</text>
+        <!-- Bottom row -->
+        <!-- Ship safely (shield + check icon) -->
+        <rect x="232" y="214" width="286" height="118" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M375 232 L393 239 V252 C393 263, 385 270, 375 274 C365 270, 357 263, 357 252 V239 Z" fill="#fffaf1"/>
+          <path d="M367 253 L373 259 L384 247"/>
+        </g>
+        <text x="375" y="308" font-size="19.5" font-weight="600" fill="#2c2825">Ship safely</text>
 
-        <rect x="602" y="216" width="286" height="96" rx="10" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
-        <text x="745" y="248" font-size="13" letter-spacing="1.4" font-weight="600" fill="#b87a18">04</text>
-        <text x="745" y="283" font-size="20" font-weight="600" fill="#2c2825">Deterministic Arbiter</text>
+        <!-- Deterministic planner (balance scale icon) -->
+        <rect x="602" y="214" width="286" height="118" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M745 234 V272 M733 272 H757 M725 244 H765"/>
+          <path d="M725 244 L719 258 H731 Z" fill="#f1e7d3"/>
+          <path d="M765 244 L759 258 H771 Z" fill="#f1e7d3"/>
+        </g>
+        <text x="745" y="308" font-size="19.5" font-weight="600" fill="#2c2825">Deterministic planner</text>
       </g>
 
       <!-- Clockwise loop arrows -->
       <g stroke="#b87a18" stroke-width="2.2" fill="none" marker-end="url(#s16sum-arrow)">
-        <line x1="334" y1="90" x2="409" y2="90"/>
-        <line x1="703" y1="90" x2="778" y2="90"/>
-        <path d="M929 138 C929 218, 929 264, 896 264"/>
-        <line x1="602" y1="264" x2="526" y2="264"/>
-        <path d="M232 264 C191 264, 191 218, 191 146" stroke-dasharray="7 5"/>
+        <line x1="334" y1="89" x2="409" y2="89"/>
+        <line x1="703" y1="89" x2="778" y2="89"/>
+        <path d="M929 148 C929 224, 929 273, 896 273"/>
+        <line x1="602" y1="273" x2="526" y2="273"/>
+        <path d="M232 273 C191 273, 191 224, 191 156" stroke-dasharray="7 5"/>
       </g>
     </svg>
   </figure>
