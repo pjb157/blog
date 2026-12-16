@@ -40,18 +40,20 @@ description: How to use highly parallel long horizon agents to fuel recursive im
         </g>
         <text x="585" y="65" text-anchor="middle" font-size="21" font-weight="600" fill="#2c2825">Measure baseline</text>
 
-        <!-- Right: Parallel optimisations (parallel branching icon) -->
-        <rect x="760" y="136" width="332" height="84" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <!-- Right: Parallel optimisations (multiplying stacked cards + branching icon) -->
+        <rect x="780" y="118" width="320" height="84" rx="12" fill="#f1e7d3" fill-opacity="0.35" stroke="#b87a18" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <rect x="770" y="127" width="320" height="84" rx="12" fill="#f1e7d3" fill-opacity="0.6" stroke="#b87a18" stroke-opacity="0.7" stroke-width="1.5"/>
+        <rect x="760" y="136" width="320" height="84" rx="12" fill="#fffaf1" stroke="#b87a18" stroke-width="1.8"/>
         <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="792" cy="178" r="3.5" fill="#b87a18"/>
-          <path d="M796 178 C804 178, 804 162, 818 162"/>
-          <path d="M796 178 H818"/>
-          <path d="M796 178 C804 178, 804 194, 818 194"/>
-          <circle cx="822" cy="162" r="3" fill="#f1e7d3"/>
-          <circle cx="822" cy="178" r="3" fill="#f1e7d3"/>
-          <circle cx="822" cy="194" r="3" fill="#f1e7d3"/>
+          <circle cx="788" cy="178" r="3.5" fill="#b87a18"/>
+          <path d="M792 178 C800 178, 800 162, 814 162"/>
+          <path d="M792 178 H814"/>
+          <path d="M792 178 C800 178, 800 194, 814 194"/>
+          <circle cx="818" cy="162" r="3" fill="#f1e7d3"/>
+          <circle cx="818" cy="178" r="3" fill="#f1e7d3"/>
+          <circle cx="818" cy="194" r="3" fill="#f1e7d3"/>
         </g>
-        <text x="954" y="185" text-anchor="middle" font-size="19.5" font-weight="600" fill="#2c2825">Parallel optimisations</text>
+        <text x="948" y="185" text-anchor="middle" font-size="19.5" font-weight="600" fill="#2c2825">Parallel optimisations</text>
 
         <!-- Bottom: Better inference (shield + check icon) -->
         <rect x="370" y="256" width="380" height="84" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
@@ -71,10 +73,15 @@ description: How to use highly parallel long horizon agents to fuel recursive im
         <text x="218" y="185" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">More resources &amp; tokens</text>
       </g>
 
+      <!-- Direct multiplier arrow across center: More resources & tokens xN -> Parallel optimisations -->
+      <line x1="360" y1="178" x2="750" y2="178" stroke="#b87a18" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#s2loop-arrow)"/>
+      <rect x="524" y="158" width="72" height="40" rx="20" fill="#2c2825"/>
+      <text x="560" y="185" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="18" font-weight="600" fill="#e8cfa0">× N</text>
+
       <!-- Clockwise circular loop arrows -->
       <g stroke="#b87a18" stroke-width="2.2" fill="none" marker-end="url(#s2loop-arrow)">
-        <path d="M750 58 C875 58, 926 84, 926 128"/>
-        <path d="M926 220 C926 270, 875 298, 758 298"/>
+        <path d="M750 58 C875 58, 920 76, 920 110"/>
+        <path d="M920 220 C920 270, 875 298, 758 298"/>
         <path d="M370 298 C245 298, 194 270, 194 228"/>
         <path d="M194 136 C194 84, 245 58, 362 58"/>
       </g>
@@ -851,18 +858,20 @@ description: How to use highly parallel long horizon agents to fuel recursive im
         </g>
         <text x="585" y="65" text-anchor="middle" font-size="21" font-weight="600" fill="#2c2825">Measure baseline</text>
 
-        <!-- Right: Parallel optimisations (parallel branching icon) -->
-        <rect x="760" y="136" width="332" height="84" rx="12" fill="#fffaf1" stroke="#c2b4a0" stroke-width="1.6"/>
+        <!-- Right: Parallel optimisations (multiplying stacked cards + branching icon) -->
+        <rect x="780" y="118" width="320" height="84" rx="12" fill="#f1e7d3" fill-opacity="0.35" stroke="#b87a18" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <rect x="770" y="127" width="320" height="84" rx="12" fill="#f1e7d3" fill-opacity="0.6" stroke="#b87a18" stroke-opacity="0.7" stroke-width="1.5"/>
+        <rect x="760" y="136" width="320" height="84" rx="12" fill="#fffaf1" stroke="#b87a18" stroke-width="1.8"/>
         <g fill="none" stroke="#b87a18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="792" cy="178" r="3.5" fill="#b87a18"/>
-          <path d="M796 178 C804 178, 804 162, 818 162"/>
-          <path d="M796 178 H818"/>
-          <path d="M796 178 C804 178, 804 194, 818 194"/>
-          <circle cx="822" cy="162" r="3" fill="#f1e7d3"/>
-          <circle cx="822" cy="178" r="3" fill="#f1e7d3"/>
-          <circle cx="822" cy="194" r="3" fill="#f1e7d3"/>
+          <circle cx="788" cy="178" r="3.5" fill="#b87a18"/>
+          <path d="M792 178 C800 178, 800 162, 814 162"/>
+          <path d="M792 178 H814"/>
+          <path d="M792 178 C800 178, 800 194, 814 194"/>
+          <circle cx="818" cy="162" r="3" fill="#f1e7d3"/>
+          <circle cx="818" cy="178" r="3" fill="#f1e7d3"/>
+          <circle cx="818" cy="194" r="3" fill="#f1e7d3"/>
         </g>
-        <text x="954" y="185" text-anchor="middle" font-size="19.5" font-weight="600" fill="#2c2825">Parallel optimisations</text>
+        <text x="948" y="185" text-anchor="middle" font-size="19.5" font-weight="600" fill="#2c2825">Parallel optimisations</text>
 
         <!-- Bottom: Better inference (shield + check icon) -->
         <rect x="370" y="256" width="380" height="84" rx="12" fill="#f1e7d3" stroke="#b87a18" stroke-width="2"/>
@@ -882,10 +891,15 @@ description: How to use highly parallel long horizon agents to fuel recursive im
         <text x="218" y="185" text-anchor="middle" font-size="19" font-weight="600" fill="#2c2825">More resources &amp; tokens</text>
       </g>
 
+      <!-- Direct multiplier arrow across center: More resources & tokens xN -> Parallel optimisations -->
+      <line x1="360" y1="178" x2="750" y2="178" stroke="#b87a18" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#s15loop-arrow)"/>
+      <rect x="524" y="158" width="72" height="40" rx="20" fill="#2c2825"/>
+      <text x="560" y="185" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="18" font-weight="600" fill="#e8cfa0">× N</text>
+
       <!-- Clockwise circular loop arrows -->
       <g stroke="#b87a18" stroke-width="2.2" fill="none" marker-end="url(#s15loop-arrow)">
-        <path d="M750 58 C875 58, 926 84, 926 128"/>
-        <path d="M926 220 C926 270, 875 298, 758 298"/>
+        <path d="M750 58 C875 58, 920 76, 920 110"/>
+        <path d="M920 220 C920 270, 875 298, 758 298"/>
         <path d="M370 298 C245 298, 194 270, 194 228"/>
         <path d="M194 136 C194 84, 245 58, 362 58"/>
       </g>
